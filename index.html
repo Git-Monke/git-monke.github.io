@@ -22,7 +22,7 @@
       root.classList.add(playIntro ? "intro-playing" : "no-intro");
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=1798735849">
+  <link rel="stylesheet" href="styles.css?v=1798737248">
 </head>
 <body data-theme="personal">
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -171,146 +171,28 @@
       <div class="screen-scroll">
         <div class="screen-pad">
           <div class="pitch" data-pitch>
-            <div class="pitch-grid">
+            <div class="pitch-grid churn-pitch-grid">
               <div class="pitch-copy">
                 <h2 class="pitch-title accent-text" id="churn-title">Churn</h2>
-                <p class="pitch-subhead">One frontend for your media stack.</p>
-                <p class="pitch-tagline">for those who hate streaming apps, and love open source.</p>
-                <p class="pitch-lede">One interface for search, downloads, and playback on top of Jellyfin, Sonarr, Radarr, Prowlarr, and qBittorrent. Torrents stay inside a fail-closed VPN; everyone else just presses Play.</p>
+                <p class="pitch-subhead">For those who hate streaming services, and love open source.</p>
+                <p class="pitch-lede">A self-hosted movie and TV show torrenting platform that provides a secure torrenting and media management stack from a single Netflix-style interface.</p>
+                <div class="pitch-result">
+                  <span class="pitch-result-kicker">Result:</span>
+                  <span class="pitch-result-text">every movie and TV show, for free, forever.</span>
+                </div>
                 <div class="pitch-actions">
                   <button type="button" class="button primary" data-learn-more><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Learn more</button>
                   <a class="button" href="https://git-monke.github.io/churn/" target="_blank" rel="noopener">Official Churn site<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-                  <a class="button" href="https://github.com/Git-Monke/churn" target="_blank" rel="noopener">GitHub</a>
-                </div>
-                <p class="learn-hint">A short visual story — from why it exists to how it works, one step at a time.</p>
-                <div class="cmd-bar">
-                  <code>curl -fsSL https://raw.githubusercontent.com/Git-Monke/churn/main/install.sh | sudo sh</code>
-                  <button type="button" class="cmd-copy" data-copy-cmd="curl -fsSL https://raw.githubusercontent.com/Git-Monke/churn/main/install.sh | sudo sh"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
                 </div>
               </div>
-              <div class="pitch-visual churn-world">
-                <div class="browser" data-churn-browser aria-label="Interactive Churn preview">
-            <div class="browser-bar">
-              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="browser-url"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>media.local:4000</span>
-              <span class="avatar" aria-hidden="true">J</span>
-            </div>
-            <div class="app-top">
-              <div class="app-tabs" role="tablist" aria-label="Churn preview tabs">
-                <button type="button" role="tab" id="ch-tab-search" aria-controls="ch-panel-search" aria-selected="true" data-tab="search">Search</button>
-                <button type="button" role="tab" id="ch-tab-library" aria-controls="ch-panel-library" aria-selected="false" tabindex="-1" data-tab="library">Library <span class="tab-count">2</span></button>
-                <button type="button" role="tab" id="ch-tab-player" aria-controls="ch-panel-player" aria-selected="false" tabindex="-1" data-tab="player">Player</button>
-              </div>
-              <span class="app-vpn-pill"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>VPN on</span>
-            </div>
-
-            <div class="app-panel" role="tabpanel" id="ch-panel-search" aria-labelledby="ch-tab-search" data-panel="search">
-              <div class="search-row">
-                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-                <span class="search-query">The Odyssey</span>
-                <span class="search-source">Prowlarr</span>
-              </div>
-              <div class="search-meta">
-                <div class="chip-group" role="group" aria-label="Filter sample releases by quality">
-                  <button type="button" class="chip is-active" data-quality="all" aria-pressed="true">All</button>
-                  <button type="button" class="chip" data-quality="2160p" aria-pressed="false">2160p</button>
-                  <button type="button" class="chip" data-quality="1080p" aria-pressed="false">1080p</button>
-                  <button type="button" class="chip" data-quality="720p" aria-pressed="false">720p</button>
-                </div>
-                <span class="indexer-count">7 of 7 indexers finished</span>
-              </div>
-              <ul class="release-list">
-                <li class="release" data-res="1080p">
-                  <div class="release-info">
-                    <div class="release-title-row"><strong>The Odyssey</strong><span class="pill pill-best">Best match</span><span class="pill pill-direct">Plays directly</span></div>
-                    <p class="rel-meta"><span>1080p BluRay x264 · AAC 5.1</span><span>12.4 GB · 842 seeders</span></p>
-                  </div>
-                  <button type="button" class="dl-btn" data-title="The Odyssey" data-detail="1080p BluRay · 12.4 GB"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span class="dl-label">Download</span></button>
-                </li>
-                <li class="release" data-res="2160p">
-                  <div class="release-info">
-                    <div class="release-title-row"><strong>The Odyssey</strong><span class="pill pill-tier">2160p</span><span class="pill pill-convert">Converts video (AV1)</span></div>
-                    <p class="rel-meta"><span>2160p WEB-DL · AV1 EAC3</span><span>18.1 GB · 510 seeders</span></p>
-                  </div>
-                  <button type="button" class="dl-btn" data-title="The Odyssey (2160p)" data-detail="2160p WEB-DL · 18.1 GB"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span class="dl-label">Download</span></button>
-                </li>
-                <li class="release" data-res="1080p">
-                  <div class="release-info">
-                    <div class="release-title-row"><strong>Arrival</strong><span class="pill pill-tier">1080p</span><span class="pill pill-convert">Converts audio (DTS)</span></div>
-                    <p class="rel-meta"><span>1080p BluRay x264 · DTS-HD MA</span><span>11.8 GB · 394 seeders</span></p>
-                  </div>
-                  <button type="button" class="dl-btn" data-title="Arrival" data-detail="1080p BluRay · 11.8 GB"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span class="dl-label">Download</span></button>
-                </li>
-                <li class="release" data-res="720p">
-                  <div class="release-info">
-                    <div class="release-title-row"><strong>The Odyssey</strong><span class="pill pill-tier">720p</span><span class="pill pill-direct">Plays directly</span></div>
-                    <p class="rel-meta"><span>720p HDTV x264 · AAC</span><span>4.2 GB · 208 seeders</span></p>
-                  </div>
-                  <button type="button" class="dl-btn" data-title="The Odyssey (720p)" data-detail="720p HDTV · 4.2 GB"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span class="dl-label">Download</span></button>
-                </li>
-              </ul>
-              <div class="sim-banner">
-                <p><span class="sim-dot" aria-hidden="true"></span><span data-banner-text aria-live="polite">Pick a release to send it straight to qBittorrent.</span></p>
-                <button type="button" class="sim-action" data-banner-action hidden>View Library</button>
-              </div>
-            </div>
-
-            <div class="app-panel" role="tabpanel" id="ch-panel-library" aria-labelledby="ch-tab-library" data-panel="library" hidden>
-              <div class="panel-section-head"><h3>Library</h3><span class="panel-muted" data-lib-summary>2 items</span></div>
-              <ul class="dl-list" data-dl-list>
-                <li class="dl-item">
-                  <div class="dl-item-top"><span>Severance S02E04</span><span class="dl-pct">68%</span></div>
-                  <div class="progress-track"><div class="progress-bar" style="width:68%"></div></div>
-                  <div class="dl-item-sub"><span>1080p WEB-DL</span><span>Downloading · qBittorrent</span></div>
-                </li>
-                <li class="dl-item">
-                  <div class="dl-item-top"><span>Arrival (2016)</span><span class="dl-pct ready">Ready</span></div>
-                  <div class="progress-track"><div class="progress-bar ready" style="width:100%"></div></div>
-                  <div class="dl-item-sub"><span>1080p BluRay</span><span>In Jellyfin</span></div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="app-panel" role="tabpanel" id="ch-panel-player" aria-labelledby="ch-tab-player" data-panel="player" hidden>
-              <div class="player-frame">
-                <svg class="player-art" viewBox="0 0 640 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#2a1d16"/><stop offset="0.55" stop-color="#8b522e"/><stop offset="1" stop-color="#e8a86b"/>
-                    </linearGradient>
-                    <radialGradient id="sun-grad" cx="50%" cy="50%" r="50%">
-                      <stop offset="0" stop-color="#fff2dc"/><stop offset="0.4" stop-color="#ffd6a3" stop-opacity="0.85"/><stop offset="1" stop-color="#ffd6a3" stop-opacity="0"/>
-                    </radialGradient>
-                  </defs>
-                  <rect width="640" height="330" fill="url(#sky-grad)"/>
-                  <circle cx="410" cy="168" r="120" fill="url(#sun-grad)"/>
-                  <circle cx="410" cy="168" r="38" fill="#ffe8c8"/>
-                  <path d="M0 205 Q140 150 310 200 T640 186 L640 330 L0 330 Z" fill="#6b3d24"/>
-                  <path d="M0 248 Q190 195 390 244 T640 232 L640 330 L0 330 Z" fill="#3e2519"/>
-                  <path d="M0 286 Q220 254 430 290 T640 280 L640 330 L0 330 Z" fill="#241711"/>
-                </svg>
-                <div class="player-top">
-                  <div class="player-now"><strong>The Odyssey</strong><span data-player-state>1080p · Direct Play</span></div>
-                  <span class="stream-badge">Direct Play</span>
-                </div>
-                <div class="player-controls">
-                  <button type="button" class="player-toggle" data-play-toggle aria-label="Pause preview" aria-pressed="true">
-                    <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
-                  </button>
-                  <span class="player-time">25:42 / 2:22:10</span>
-                  <div class="seek-track" aria-hidden="true"></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="browser-foot">
-              <span class="sample-note"><span class="sample-dot" aria-hidden="true"></span>Sample data · simulated in your browser</span>
-              <span>Churn interactive preview</span>
-            </div>
-          </div>
+              <div class="pitch-visual">
+                <figure class="churn-lib-shot">
+                  <img src="assets/churn-library.webp" alt="Real Churn Library screen with Continue Watching and movie and TV show posters" width="1600" height="1000" decoding="async">
+                </figure>
               </div>
             </div>
           </div>
+          
 
           <div class="churn-story" data-story tabindex="-1" hidden aria-label="The story behind Churn">
             <button type="button" class="story-exit" data-story-exit aria-keyshortcuts="Escape">
@@ -1089,7 +971,7 @@
     </button>
   </div>
 
-  <script src="intro.js?v=1798735849"></script>
-  <script src="app.js?v=1798735849"></script>
+  <script src="intro.js?v=1798737248"></script>
+  <script src="app.js?v=1798737248"></script>
 </body>
 </html>

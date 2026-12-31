@@ -1645,10 +1645,35 @@ body.story-active #screen-churn { overflow: hidden !important; }
 #screen-churn.story-mode .screen-pad {
   box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start;
   width: 100%; max-width: 1320px; height: 100svh; min-height: 0; margin: 0 auto;
-  padding: 62px clamp(20px, 5vw, 64px) 14px !important;
+  padding: 62px clamp(20px, 5vw, 64px) 56px !important;
 }
 .churn-story { flex: 1 1 auto; min-height: 0 !important; height: auto; max-height: none; cursor: default; }
 .churn-story:focus { outline: none; }
 @media (max-width: 760px) {
-  #screen-churn.story-mode .screen-pad { padding: 64px 14px 16px !important; }
+  #screen-churn.story-mode .screen-pad { padding: 64px 14px 38px !important; }
+}
+
+/* Churn pitch: real Library screenshot + result callout */
+.churn-pitch-grid { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.32fr); }
+.churn-pitch-grid .pitch-subhead { margin-top: 12px; font-size: clamp(18px, 1.65vw, 23px); line-height: 1.32; }
+.churn-pitch-grid .pitch-lede { margin-top: 16px; max-width: 46ch; }
+.pitch-result {
+  margin-top: 22px; padding: 14px 18px;
+  display: flex; flex-wrap: wrap; column-gap: 6px; row-gap: 2px; align-items: baseline;
+  background: rgba(255, 224, 194, 0.06); border: 1px solid rgba(255, 224, 194, 0.18);
+  border-left: 3px solid #ffe0c2; border-radius: 12px; max-width: 46ch;
+}
+.pitch-result-kicker { font-family: var(--font-display); font-weight: 800; font-size: 16px; color: #ffe0c2; }
+.pitch-result-text { font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.4; }
+.churn-pitch-grid .pitch-actions { margin-top: 24px; }
+.churn-lib-shot {
+  margin: 0; border-radius: 20px; overflow: hidden;
+  border: 1px solid rgba(255, 224, 194, 0.16);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.45);
+  background: #14110f;
+}
+.churn-lib-shot img { display: block; width: 100%; height: auto; }
+@media (max-width: 1023px) {
+  .churn-pitch-grid { grid-template-columns: minmax(0, 1fr); }
+  .churn-lib-shot { max-width: 720px; margin: 0 auto; }
 }

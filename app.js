@@ -1859,31 +1859,61 @@
       return Math.min(3400, Math.max(2200, 1900 + words * 36));
     }
 
+    // Smooth, continuous story progress driven by real story time (not per-scene steps).
+    const SCENE_DUR_MS = [11190, 4985, 4078, 6343, 3777, 4230, 3775, 1340];
+    const SCENE_PLAY_MS = [8990, 2437, 1818, 3903, 1337, 1970, 1371, 1340];
+    const SCENE_START_MS = (() => { const arr = [0]; for (let i = 0; i < SCENE_DUR_MS.length; i++) arr.push(arr[i] + SCENE_DUR_MS[i]); return arr; })();
+    const TOTAL_STORY_MS = SCENE_START_MS[SCENE_START_MS.length - 1];
+
     function renderPct(v) {
       st.pct = v;
-      fillEl.style.width = v.toFixed(2) + "%";
+      fillEl.style.width = v.toFixed(3) + "%";
       const r = Math.round(v);
       pctEl.textContent = r + "%";
       progressBarEl.setAttribute("aria-valuenow", String(r));
     }
 
-    function setProgressTarget(targetPct, instant) {
-      st.pctAnim++;
-      const animId = st.pctAnim;
-      if (reduce || instant) { renderPct(targetPct); return; }
-      const from = st.pct;
-      const dur = 900;
-      const t0 = performance.now();
+    function startProgressLoop() {
+      cancelAnimationFrame(st.pctRaf || 0);
+      st.pctRaf = 0;
+      st.lastTickPerf = performance.now();
       const tick = (now) => {
-        if (animId !== st.pctAnim || !st.active) return;
-        const u = Math.min(1, (now - t0) / dur);
-        renderPct(from + (targetPct - from) * easeOutCubicBezier(u));
-        if (u < 1) requestAnimationFrame(tick);
+        if (!st.active) { st.pctRaf = 0; return; }
+        const dt = Math.min(120, Math.max(0, now - st.lastTickPerf));
+        st.lastTickPerf = now;
+        const idx = st.scene;
+        if (st.finishing || (idx === 7 && st.done)) {
+          if (reduce) { renderPct(100); st.pctRaf = 0; return; }
+          if (!st.finishing) { st.finishing = true; st.finStartPct = st.pct; st.finStartPerf = now; }
+          const u = Math.min(1, (now - st.finStartPerf) / 1100);
+          renderPct(st.finStartPct + (100 - st.finStartPct) * easeOutCubicBezier(u));
+          if (u < 1) st.pctRaf = requestAnimationFrame(tick); else { renderPct(100); st.pctRaf = 0; }
+          return;
+        }
+        let targetMs;
+        if (idx < 7) {
+          if (!st.done) {
+            const localFrac = Math.min(0.92, Math.max(0, (now - st.sceneStartedPerf) / SCENE_PLAY_MS[idx]));
+            targetMs = SCENE_START_MS[idx] + localFrac * SCENE_DUR_MS[idx];
+          } else {
+            const hu = Math.min(1, Math.max(0, (now - st.holdStartPerf) / Math.max(1, st.holdDurMs)));
+            targetMs = SCENE_START_MS[idx] + SCENE_DUR_MS[idx] * (0.92 + 0.08 * hu);
+          }
+        } else {
+          targetMs = SCENE_START_MS[7] + Math.min(1, (now - st.sceneStartedPerf) / Math.max(1, SCENE_DUR_MS[7])) * SCENE_DUR_MS[7];
+        }
+        // Exponential smoothing rounds every scene/step boundary into continuous motion.
+        const alpha = 1 - Math.exp(-dt / 420);
+        st.clockMs += (targetMs - st.clockMs) * alpha;
+        const u = Math.min(1, Math.max(0, st.clockMs / TOTAL_STORY_MS));
+        const nextPct = Math.max(st.pct, u * 100);
+        if (Number.isFinite(nextPct)) renderPct(nextPct);
+        st.pctRaf = requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
+      st.pctRaf = requestAnimationFrame(tick);
     }
 
-    function scheduleAutoNext() {
+    function scheduleAutoNext(idleMs) {
       clearTimeout(st.holdTimer);
       if (st.scene === 7 || !st.done) return;
       const tok = st.token;
@@ -1892,15 +1922,21 @@
         st.timers = st.timers.filter((id) => id !== st.holdTimer);
         if (!st.active || tok !== st.token || st.scene !== sceneAtSchedule || !st.done || st.scene === 7) return;
         playScene(st.scene + 1);
-      }, sceneIdleMs());
+      }, idleMs);
       st.timers.push(st.holdTimer);
     }
 
     function finishScene(tok) {
       if (tok !== st.token || !st.active) return;
       st.done = true;
-      setProgressTarget(((st.scene + 1) / 8) * 100, false);
-      scheduleAutoNext();
+      st.holdStartPerf = performance.now();
+      st.holdDurMs = sceneIdleMs();
+      if (st.scene === 7) {
+        // Finale has arrived: glide smoothly to exact 100% over ~1.1s.
+        st.finishing = true;
+      } else {
+        scheduleAutoNext(st.holdDurMs);
+      }
     }
 
     async function runSteps(steps, tok) {
@@ -1929,7 +1965,10 @@
       const tok = ++st.token;
       cancelAsync();
       st.done = false;
+      st.finishing = false;
+      st.sceneStartedPerf = performance.now();
       clearTimeout(st.holdTimer);
+      if (!st.pctRaf) startProgressLoop();
 
       const prevLineTop = (index === 2 && st.scene === 1) ? svcEls.prowlarr.getBoundingClientRect().top : null;
       const prevCb = (index === 6) ? churnBox.getBoundingClientRect() : null;
@@ -1974,6 +2013,9 @@
       clearRing(lmBtn);
       st.active = true;
       clearTimeout(st.holdTimer);
+      st.clockMs = 0;
+      st.finishing = false;
+      st.sceneStartedPerf = performance.now();
       renderPct(0);
       pitchEl.hidden = true;
       pitchEl.setAttribute("inert", "");
@@ -1992,6 +2034,8 @@
       if (!st.active) return;
       st.active = false;
       clearTimeout(st.holdTimer);
+      cancelAnimationFrame(st.pctRaf || 0);
+      st.pctRaf = 0;
       st.pctAnim++;
       st.token++;
       cancelAsync();
@@ -2139,116 +2183,6 @@
   /* =====================================================================
      Churn interactive browser (strictly user-controlled)
      ===================================================================== */
-  const browser = document.querySelector("[data-churn-browser]");
-  if (browser) {
-    const tabs = Array.from(browser.querySelectorAll('[role="tab"][data-tab]'));
-    const panels = Array.from(browser.querySelectorAll("[data-panel]"));
-    const countEl = browser.querySelector(".tab-count");
-    const libSummary = browser.querySelector("[data-lib-summary]");
-    const bannerText = browser.querySelector("[data-banner-text]");
-    const bannerAction = browser.querySelector("[data-banner-action]");
-    const dlList = browser.querySelector("[data-dl-list]");
-    let libraryCount = parseInt(countEl ? countEl.textContent : "2", 10) || 2;
-    const addedTitles = new Set();
-
-    function setTab(name, focusTab) {
-      for (const t of tabs) {
-        const on = t.dataset.tab === name;
-        t.setAttribute("aria-selected", on ? "true" : "false");
-        t.tabIndex = on ? 0 : -1;
-        if (on && focusTab) t.focus({ preventScroll: true });
-      }
-      for (const p of panels) p.hidden = p.dataset.panel !== name;
-    }
-
-    function syncBanner(name) {
-      if (!bannerText) return;
-      if (name === "search") {
-        const last = addedTitles.size > 0 ? Array.from(addedTitles).pop() : "";
-        bannerText.textContent = last ? `Sent ${last} to qBittorrent.` : "Pick a release to send it straight to qBittorrent.";
-        if (bannerAction) bannerAction.hidden = addedTitles.size === 0;
-      } else if (name === "library") {
-        bannerText.textContent = "Downloads run through qBittorrent inside a fail-closed VPN.";
-        if (bannerAction) bannerAction.hidden = true;
-      } else {
-        bannerText.textContent = "Direct Play to your client when it supports the codec.";
-        if (bannerAction) bannerAction.hidden = true;
-      }
-    }
-
-    for (const t of tabs) {
-      t.addEventListener("click", () => { setTab(t.dataset.tab); syncBanner(t.dataset.tab); });
-      t.addEventListener("keydown", (e) => {
-        const i = tabs.indexOf(t);
-        let next = null;
-        if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
-        else if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
-        else if (e.key === "Home") next = tabs[0];
-        else if (e.key === "End") next = tabs[tabs.length - 1];
-        if (next) {
-          e.preventDefault();
-          setTab(next.dataset.tab, true);
-          syncBanner(next.dataset.tab);
-        }
-      });
-    }
-
-    if (bannerAction) bannerAction.addEventListener("click", () => { setTab("library"); syncBanner("library"); });
-
-    const chips = Array.from(browser.querySelectorAll(".chip[data-quality]"));
-    const rows = Array.from(browser.querySelectorAll(".release[data-res]"));
-    for (const chip of chips) {
-      chip.addEventListener("click", () => {
-        const q = chip.dataset.quality;
-        for (const c of chips) {
-          const on = c === chip;
-          c.classList.toggle("is-active", on);
-          c.setAttribute("aria-pressed", on ? "true" : "false");
-        }
-        for (const row of rows) row.hidden = q !== "all" && row.dataset.res !== q;
-      });
-    }
-
-    for (const btn of browser.querySelectorAll(".dl-btn")) {
-      btn.addEventListener("click", () => {
-        if (btn.classList.contains("is-done")) return;
-        btn.classList.add("is-done");
-        btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="dl-label">In Library</span>';
-        libraryCount += 1;
-        if (countEl) countEl.textContent = String(libraryCount);
-        if (libSummary) libSummary.textContent = `${libraryCount} items`;
-        const title = btn.dataset.title || "Release";
-        const detail = btn.dataset.detail || "";
-        addedTitles.add(title);
-        if (dlList) {
-          const li = document.createElement("li");
-          li.className = "dl-item";
-          li.innerHTML =
-            `<div class="dl-item-top"><span></span><span class="dl-pct ready">Queued</span></div>` +
-            `<div class="progress-track"><div class="progress-bar" style="width:8%"></div></div>` +
-            `<div class="dl-item-sub"><span></span><span>Sent to qBittorrent</span></div>`;
-          li.querySelector(".dl-item-top span").textContent = title;
-          li.querySelector(".dl-item-sub span").textContent = detail;
-          dlList.prepend(li);
-        }
-        syncBanner("search");
-      });
-    }
-
-    const playBtn = browser.querySelector("[data-play-toggle]");
-    const playerState = browser.querySelector("[data-player-state]");
-    if (playBtn) {
-      let playing = true;
-      playBtn.addEventListener("click", () => {
-        playing = !playing;
-        playBtn.setAttribute("aria-pressed", playing ? "true" : "false");
-        playBtn.setAttribute("aria-label", playing ? "Pause preview" : "Play preview");
-        playBtn.innerHTML = `<svg class="icon" aria-hidden="true"><use href="${playing ? "#i-pause" : "#i-play"}"/></svg>`;
-        if (playerState) playerState.textContent = playing ? "1080p · Direct Play" : "Paused · 1080p";
-      });
-    }
-  }
-
   /* ---------- Copy buttons ---------- */
   for (const btn of document.querySelectorAll("[data-copy-cmd]")) {
     btn.addEventListener("click", async () => {
