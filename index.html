@@ -312,7 +312,7 @@
             </div>
           </div>
 
-          <div class="churn-story" data-story hidden aria-label="The story behind Churn">
+          <div class="churn-story" data-story tabindex="-1" hidden aria-label="The story behind Churn">
             <button type="button" class="story-exit" data-story-exit aria-keyshortcuts="Escape">
               <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>Back to pitch</span>
             </button>
@@ -505,10 +505,24 @@
             </div>
 
             <div class="story-bottom">
-              <p class="story-continue" data-story-continue hidden><span>Click anywhere to continue</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></p>
-              <div class="story-actions" data-story-actions hidden>
-                <button type="button" class="button" data-story-replay><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>Replay story</button>
+              <div class="story-bar" role="group" aria-label="Story controls">
+                <button type="button" class="story-ctrl story-back-btn" data-story-back aria-label="Previous scene">
+                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>Back</span>
+                </button>
+                <button type="button" class="story-ctrl story-pause-btn" data-story-toggle aria-label="Pause automatic playback">
+                  <svg class="icon" aria-hidden="true"><use data-toggle-icon href="#i-pause"/></svg><span data-toggle-label>Pause</span>
+                </button>
+                <button type="button" class="story-ctrl story-next-btn" data-story-next>
+                  <span data-next-label>Next</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                </button>
+                <button type="button" class="story-ctrl story-replay-btn" data-story-replay hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg><span>Replay story</span>
+                </button>
               </div>
+              <p class="story-status-line">
+                <span class="story-progress" data-story-progress>Scene 1 of 8</span>
+                <span class="story-mode-note" data-story-mode aria-live="polite">Auto-playing — click, scroll, or press a key to take over</span>
+              </p>
             </div>
           </div>
         </div>

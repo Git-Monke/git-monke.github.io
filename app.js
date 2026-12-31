@@ -580,8 +580,15 @@
     if (wiresSvg.parentElement !== soEl) soEl.appendChild(wiresSvg);
     const finaleStage = storyEl.querySelector("[data-finale-stage]");
     const ytSlot = storyEl.querySelector("[data-yt-embed]");
-    const continueEl = storyEl.querySelector("[data-story-continue]");
-    const actionsEl = storyEl.querySelector("[data-story-actions]");
+    const backBtn = storyEl.querySelector("[data-story-back]");
+    const toggleBtn = storyEl.querySelector("[data-story-toggle]");
+    const toggleLabelEl = storyEl.querySelector("[data-toggle-label]");
+    const toggleIconEl = storyEl.querySelector("[data-toggle-icon]");
+    const nextBtn = storyEl.querySelector("[data-story-next]");
+    const nextLabelEl = storyEl.querySelector("[data-next-label]");
+    const replayBtn = storyEl.querySelector("[data-story-replay]");
+    const progressEl = storyEl.querySelector("[data-story-progress]");
+    const modeNoteEl = storyEl.querySelector("[data-story-mode]");
 
     const svcEls = {};
     storyEl.querySelectorAll("[data-svc]").forEach((el) => { svcEls[el.dataset.svc] = el; });
@@ -591,7 +598,7 @@
     ALL_KEYS.slice(3).forEach((k) => otherSet.appendChild(svcEls[k]));
 
     const EASE = "cubic-bezier(.2, .8, .2, 1)";
-    const st = { active: false, scene: 0, done: false, token: 0, steps: [], anims: [], timers: [], };
+    const st = { active: false, scene: 0, done: false, token: 0, steps: [], anims: [], timers: [], auto: false, paused: false, autoTick: 0, wheelAcc: 0, wheelReset: 0, wheelCool: 0, touchY: null, suppressClick: false };
 
     function sleepChecked(ms, token) {
       if (ms <= 0) return Promise.resolve(token === st.token && st.active);
@@ -1846,20 +1853,64 @@
       }));
     }
 
-    function showPrompt() {
-      continueEl.classList.remove("s-in");
-      continueEl.hidden = st.scene === 7;
-      actionsEl.classList.remove("s-in");
-      actionsEl.hidden = st.scene !== 7;
-      const target = st.scene === 7 ? actionsEl : continueEl;
-      void target.offsetWidth;
-      target.classList.add("s-in");
+    const NEXT_LABELS = {
+      1: "Next: what I realized",
+      2: "Next: combine them",
+      3: "Next: easier install",
+      4: "Next: VPN security",
+      5: "Next: add a backend",
+      6: "Next: other devices",
+      7: "Next: what I built",
+    };
+
+    function sceneIdleMs() {
+      const parts = [];
+      if (copyEl) parts.push(copyEl.textContent || "");
+      const bulbTxt = storyEl.querySelector(".bulb-text");
+      if (st.scene === 1 && bulbTxt) parts.push(bulbTxt.textContent || "");
+      const words = parts.join(" ").trim().split(/\s+/).filter(Boolean).length;
+      return Math.min(3600, Math.max(2400, 2000 + words * 40));
+    }
+
+    function syncStoryControls() {
+      const n = st.scene;
+      const isLast = n === 7;
+      backBtn.disabled = n === 0;
+      progressEl.textContent = `Scene ${n + 1} of 8`;
+      toggleBtn.hidden = isLast;
+      nextBtn.hidden = isLast;
+      replayBtn.hidden = !isLast;
+      const isAuto = st.auto && !st.paused;
+      toggleLabelEl.textContent = isAuto ? "Pause" : "Play";
+      toggleIconEl.setAttribute("href", isAuto ? "#i-pause" : "#i-play");
+      toggleBtn.setAttribute("aria-label", isAuto ? "Pause automatic playback" : "Resume automatic playback");
+      nextLabelEl.textContent = !st.done ? "Skip to result" : (NEXT_LABELS[n + 1] || "Continue");
+      modeNoteEl.textContent = isLast
+        ? "End of story — replay or pick a section"
+        : isAuto
+          ? "Auto-playing — click, scroll, or press a key to take over"
+          : "Manual control — you set the pace";
+      if (st.done && !isLast) {
+        nextBtn.classList.remove("pop-in");
+        void nextBtn.offsetWidth;
+        nextBtn.classList.add("pop-in");
+      }
+    }
+
+    async function scheduleAutoNext() {
+      const at = ++st.autoTick;
+      if (!st.auto || st.paused || reduce || st.scene === 7 || !st.done) return;
+      const tok = st.token;
+      const ok = await sleepChecked(sceneIdleMs(), tok);
+      if (!ok || at !== st.autoTick || tok !== st.token || !st.active) return;
+      if (st.auto && !st.paused && st.done && st.scene < 7) playScene(st.scene + 1);
     }
 
     function finishScene(tok) {
       if (tok !== st.token || !st.active) return;
       st.done = true;
-      showPrompt();
+      syncStoryControls();
+      scheduleAutoNext();
     }
 
     async function runSteps(steps, tok) {
@@ -1888,8 +1939,7 @@
       const tok = ++st.token;
       cancelAsync();
       st.done = false;
-      continueEl.classList.remove("s-in"); continueEl.hidden = true;
-      actionsEl.classList.remove("s-in"); actionsEl.hidden = true;
+      st.autoTick++;
 
       const prevLineTop = (index === 2 && st.scene === 1) ? svcEls.prowlarr.getBoundingClientRect().top : null;
       const prevCb = (index === 6) ? churnBox.getBoundingClientRect() : null;
@@ -1898,6 +1948,7 @@
       void storyEl.offsetWidth;
       storyEl.classList.remove("instant");
       st.steps = steps;
+      syncStoryControls();
       runSteps(steps, tok);
     }
 
@@ -1929,6 +1980,40 @@
       finishScene(tok);
     }
 
+    function yieldToManual() {
+      st.auto = false;
+      st.paused = false;
+      st.autoTick++;
+    }
+
+    function userAdvance() {
+      if (!st.active || st.scene === 7) return;
+      yieldToManual();
+      advance();
+      syncStoryControls();
+    }
+
+    function userPrev() {
+      if (!st.active) return;
+      yieldToManual();
+      if (st.scene > 0) backOne();
+      syncStoryControls();
+    }
+
+    function toggleAutoPlay() {
+      if (!st.active || st.scene === 7) return;
+      const isAuto = st.auto && !st.paused;
+      if (isAuto) {
+        yieldToManual();
+        st.paused = true;
+      } else {
+        st.paused = false;
+        st.auto = !reduce;
+      }
+      syncStoryControls();
+      if (st.auto && !st.paused && st.done) scheduleAutoNext();
+    }
+
     function advance() {
       if (!st.active) return;
       if (!st.done) { fastForwardScene(); return; }
@@ -1945,6 +2030,11 @@
       if (st.active) return;
       clearRing(lmBtn);
       st.active = true;
+      st.auto = !reduce;
+      st.paused = false;
+      st.autoTick++;
+      st.wheelAcc = 0;
+      st.wheelCool = 0;
       pitchEl.hidden = true;
       pitchEl.setAttribute("inert", "");
       storyEl.hidden = false;
@@ -1953,12 +2043,17 @@
       body.classList.add("story-active");
       const scroller = screen.querySelector(".screen-scroll");
       if (scroller) scroller.scrollTop = 0;
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      storyEl.focus({ preventScroll: true });
       playScene(0);
     }
 
     function exitStory() {
       if (!st.active) return;
       st.active = false;
+      st.auto = false;
+      st.autoTick++;
+      clearTimeout(st.wheelReset);
       st.token++;
       cancelAsync();
       stackOuter.style.transform = "";
@@ -1978,19 +2073,82 @@
     if (lmBtn) lmBtn.addEventListener("click", openStory);
 
     storyEl.addEventListener("click", (e) => {
-      if (e.target.closest("a, button, .fin-video-frame")) return;
-      advance();
+      if (e.target.closest("a, button, .fin-video-frame, .story-bar")) return;
+      if (st.suppressClick) { st.suppressClick = false; return; }
+      if (st.scene === 7) return;
+      userAdvance();
     });
 
-    storyEl.querySelector("[data-story-exit]").addEventListener("click", exitStory);
-    storyEl.querySelector("[data-story-replay]").addEventListener("click", (e) => { e.stopPropagation(); playScene(0); });
+    backBtn.addEventListener("click", (e) => { e.stopPropagation(); userPrev(); });
+    nextBtn.addEventListener("click", (e) => { e.stopPropagation(); userAdvance(); });
+    toggleBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleAutoPlay(); });
+    storyEl.querySelector("[data-story-exit]").addEventListener("click", (e) => { e.stopPropagation(); exitStory(); });
+    replayBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      st.auto = !reduce;
+      st.paused = false;
+      st.autoTick++;
+      playScene(0);
+    });
+
+    // Wheel / trackpad scroll inside story steps through scenes — never scrolls or exits Churn.
+    storyEl.addEventListener("wheel", (e) => {
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const now = performance.now();
+      st.wheelAcc += e.deltaY;
+      clearTimeout(st.wheelReset);
+      st.wheelReset = setTimeout(() => { st.wheelAcc = 0; }, 240);
+      if (Math.abs(st.wheelAcc) < 60) return;
+      const dir = st.wheelAcc > 0 ? 1 : -1;
+      st.wheelAcc = 0;
+      if (now < st.wheelCool) return;
+      st.wheelCool = now + 1000;
+      if (dir > 0) userAdvance(); else userPrev();
+    }, { passive: false });
+
+    // Touch swipe inside story steps scenes without page movement or synthetic double-click.
+    storyEl.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) { st.touchY = null; return; }
+      st.touchY = e.touches[0].clientY;
+    }, { passive: true });
+    storyEl.addEventListener("touchmove", (e) => {
+      if (st.touchY !== null) e.preventDefault();
+    }, { passive: false });
+    storyEl.addEventListener("touchend", (e) => {
+      if (st.touchY === null) return;
+      const dy = st.touchY - e.changedTouches[0].clientY;
+      st.touchY = null;
+      if (Math.abs(dy) < 48) return;
+      st.suppressClick = true;
+      setTimeout(() => { st.suppressClick = false; }, 350);
+      const now = performance.now();
+      if (now < st.wheelCool) return;
+      st.wheelCool = now + 950;
+      if (dy > 0) userAdvance(); else userPrev();
+    }, { passive: true });
 
     document.addEventListener("keydown", (e) => {
       if (!st.active || current !== Number(screen.dataset.screen)) return;
       if (e.altKey || e.ctrlKey || e.metaKey) return;
-      if ((e.key === " " || e.key === "Enter") && !e.target.closest("a, button, input, textarea")) {
+      if (e.key === "Escape") return; // global handler exits story
+      const onControl = !!e.target.closest("button, a, input, textarea");
+      if ((e.key === " " || e.key === "Enter") && !onControl) {
         e.preventDefault();
-        advance();
+        e.stopPropagation();
+        userAdvance();
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") {
+        if (e.target.closest('[role="tablist"]')) return;
+        e.preventDefault();
+        userAdvance();
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") {
+        if (e.target.closest('[role="tablist"]')) return;
+        e.preventDefault();
+        userPrev();
+      } else if (e.key === "p" || e.key === "P") {
+        e.preventDefault();
+        toggleAutoPlay();
       }
     });
 
@@ -2009,8 +2167,8 @@
     screen._walkExit = exitStory;
     screen._stopWalk = () => { if (st.active) exitStory(); else { st.token++; cancelAsync(); } };
     screen._walkActive = () => st.active;
-    screen._walkNext = () => { advance(); return st.active; };
-    screen._walkPrev = () => { backOne(); return st.active; };
+    screen._walkNext = () => { userAdvance(); return st.active; };
+    screen._walkPrev = () => { userPrev(); return st.active; };
   }
 
   function stopWalkOnScreen(s) {
@@ -2060,6 +2218,7 @@
   let wheelCoolUntil = 0;
 
   document.querySelector(".stage").addEventListener("wheel", (e) => {
+    if (document.body.classList.contains("story-active")) { e.preventDefault(); return; }
     if (e.ctrlKey) return;
     const scroller = screens[current].querySelector(".screen-scroll");
     const dy = e.deltaY;
@@ -2086,12 +2245,14 @@
   let touchStartY = null;
   let touchScrollable = false;
   document.querySelector(".stage").addEventListener("touchstart", (e) => {
+    if (document.body.classList.contains("story-active")) { touchStartY = null; touchScrollable = true; return; }
     if (e.touches.length !== 1) return;
     touchStartY = e.touches[0].clientY;
     const scroller = screens[current].querySelector(".screen-scroll");
     touchScrollable = !!(scroller && scroller.scrollHeight > scroller.clientHeight + 6);
   }, { passive: true });
   document.querySelector(".stage").addEventListener("touchend", (e) => {
+    if (document.body.classList.contains("story-active")) { touchStartY = null; return; }
     if (touchStartY == null || touchScrollable || performance.now() < wheelCoolUntil) { touchStartY = null; return; }
     const endY = e.changedTouches[0].clientY;
     const dy = touchStartY - endY;
