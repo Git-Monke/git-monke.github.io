@@ -17,4 +17,5 @@ Churn visual world, interactive browser styling, and intro mechanism are adapted
 
 No stock photography or AI-generated imagery is used. Portrait: `assets/jacob-cutout.png` is intentionally **not** shipped yet (user will supply a background-removed full-body photo later); the hero renders a plain warm light bed without an `<img>` or broken request.
 
-| `churn-library.webp` | Real screenshot of Churn Library UI captured from `https://67.181.167.48.sslip.io/#/library` (owner's Churn instance, Jacob profile, 2026-12-31) at 1600×1000 @2x with scrollbars hidden, resized to 1600px WebP; origin sidecar `churn-library.webp.json` | MIT (Churn UI); screenshot by Jacob Velasquez |
+| `churn-library.webp` | Churn Library UI screenshot composited with public-domain & Creative Commons posters only (full attribution below); origin sidecar `churn-library.webp.json` | MIT (Churn UI); CC BY 2.5/3.0 & public domain posters (see below) |
+

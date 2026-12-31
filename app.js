@@ -1466,7 +1466,7 @@
         const sb = (sel) => problemEl.querySelector(sel);
         return [
           { run: () => { const pv = problemEl.querySelector("[data-pirate]"); if (pv) pv.classList.remove("pv-in", "pv-settled"); sb(".problem-title").classList.add("s-in"); }, reveal: 360, hold: 460 },
-          { run: (inst) => { sb(".problem-lead").classList.add("s-in"); const pv = problemEl.querySelector("[data-pirate]"); if (pv) { pv.classList.add("pv-in"); if (inst || reduce) pv.classList.add("pv-settled"); } }, reveal: 360, hold: 3800 },
+          { run: (inst) => { sb(".problem-lead").classList.add("s-in"); sb(".problem-disclaimer")?.classList.add("s-in"); const pv = problemEl.querySelector("[data-pirate]"); if (pv) { pv.classList.add("pv-in"); if (inst || reduce) pv.classList.add("pv-settled"); } }, reveal: 360, hold: 3800 },
           { run: () => sb(".problem-turn").classList.add("s-in"), reveal: 340, hold: 480 },
           { run: () => problemEl.querySelectorAll(".issue-line")[0].classList.add("s-in"), reveal: 340, hold: 520 },
           { run: () => problemEl.querySelectorAll(".issue-line")[1].classList.add("s-in"), reveal: 360, hold: 880 },
