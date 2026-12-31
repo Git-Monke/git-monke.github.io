@@ -1,13 +1,1095 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>My Blog!</title>
-      <script type="module" crossorigin src="/assets/index-DwGsi1Ui.js"></script>
-      <link rel="stylesheet" crossorigin href="/assets/index-Dj0dbRUA.css">
-    </head>
-    <body>
-        <div id="root"></div>
-    </body>
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jacob Velasquez — Software Engineer</title>
+  <meta name="description" content="Jacob Velasquez — Data Science student at San José State University building self-hosted apps, developer tools, and systems in Go, Rust, and TypeScript.">
+  <meta name="theme-color" content="#14110f" id="meta-theme-color">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314110f'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-weight='800' font-size='38' text-anchor='middle' fill='%23ffe0c2'%3EJ%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      var q = new URLSearchParams(location.search);
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var saveData = !!(navigator.connection && navigator.connection.saveData);
+      var played = false;
+      try { played = sessionStorage.getItem("jacob-intro-played") === "1"; } catch (e) {}
+      var playIntro = q.has("intro") || (!q.has("nointro") && !played && !reduce && !saveData);
+      root.classList.add(playIntro ? "intro-playing" : "no-intro");
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="personal">
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1.01.07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.03-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19.5h14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 7.9-7.5 9.5-4.3-1.6-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0l-6 6m6-6l6-6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m0 0l-6-6m6 6l-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0l-6-6m6 6l6-6"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M6.5 9l3.5 3-3.5 3M12.5 15H17"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+
+  <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 28 28"><path d="M15.5 6.8v10.4c0 3.1-1.9 4.9-4.8 4.9-2.3 0-4-1.1-5-2.9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20.8" cy="7" r="2.2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="mini-churn-art" viewBox="0 0 236 126">
+  <rect x="0.75" y="0.75" width="234.5" height="124.5" rx="11" fill="#1b1714" stroke="rgba(255,224,194,0.26)" stroke-width="1.5"/>
+  <path d="M0.75 24.5h234.5" stroke="rgba(255,224,194,0.12)" stroke-width="1.5"/>
+  <circle cx="12" cy="12.5" r="3" fill="#f0957f" opacity="0.8"/><circle cx="22" cy="12.5" r="3" fill="#e8be82" opacity="0.8"/><circle cx="32" cy="12.5" r="3" fill="#9cc5a0" opacity="0.8"/>
+  <rect x="62" y="5.5" width="112" height="14" rx="7" fill="#241f1b"/>
+  <text x="76" y="15.2" fill="#b3a79c" font-size="7.5" font-family="monospace">media.local:4000</text>
+  <text x="12" y="40" fill="#ffe0c2" font-size="10.5" font-weight="800">Churn</text>
+  <text x="84" y="39.5" fill="#ffe0c2" font-size="8" font-weight="600">Search</text>
+  <path d="M83 44h26" stroke="#ffe0c2" stroke-width="1.6"/>
+  <text x="118" y="39.5" fill="#b3a79c" font-size="8" font-weight="600">Library</text>
+  <text x="154" y="39.5" fill="#b3a79c" font-size="8" font-weight="600">Player</text>
+  <rect x="190" y="29.5" width="36" height="13" rx="6.5" fill="rgba(142,194,148,0.15)"/>
+  <text x="208" y="38.5" fill="#9cc5a0" font-size="7.2" font-weight="600" text-anchor="middle">VPN on</text>
+  <rect x="10" y="50" width="216" height="17" rx="5" fill="#241f1b" stroke="rgba(255,224,194,0.14)" stroke-width="1"/>
+  <text x="18" y="61.5" fill="#f4ece4" font-size="8.5" font-weight="600">The Odyssey</text>
+  <g class="mini-row" style="--mr:0">
+      <rect x="8" y="72" width="220" height="15" rx="4" fill="rgba(255,224,194,0.04)"/>
+      <text x="13" y="82.5" fill="#f4ece4" font-size="7.8" font-weight="600">The Odyssey 1080p</text>
+      <rect x="124" y="74" width="50" height="11" rx="5.5" fill="rgba(142,194,148,0.18)"/>
+      <text x="149" y="82" fill="#9cc5a0" font-size="6.3" font-weight="600" text-anchor="middle">Plays directly</text>
+      <rect x="188" y="73.5" width="35" height="12" rx="6" fill="#ffe0c2"/>
+      <text x="205.5" y="82" fill="#241f1b" font-size="6.5" font-weight="800" text-anchor="middle">Download</text>
+    </g><g class="mini-row" style="--mr:1">
+      <rect x="8" y="90" width="220" height="15" rx="4" fill="transparent"/>
+      <text x="13" y="100.5" fill="#f4ece4" font-size="7.8" font-weight="600">Arrival 1080p</text>
+      <rect x="124" y="92" width="50" height="11" rx="5.5" fill="rgba(255,255,255,0.07)"/>
+      <text x="149" y="100" fill="#b3a79c" font-size="6.3" font-weight="600" text-anchor="middle">Best match</text>
+      <rect x="188" y="91.5" width="35" height="12" rx="6" fill="#ffe0c2"/>
+      <text x="205.5" y="100" fill="#241f1b" font-size="6.5" font-weight="800" text-anchor="middle">Download</text>
+    </g><g class="mini-row" style="--mr:2">
+      <rect x="8" y="108" width="220" height="15" rx="4" fill="transparent"/>
+      <text x="13" y="118.5" fill="#f4ece4" font-size="7.8" font-weight="600">The Odyssey 4K</text>
+      <rect x="124" y="110" width="50" height="11" rx="5.5" fill="rgba(255,255,255,0.07)"/>
+      <text x="149" y="118" fill="#b3a79c" font-size="6.3" font-weight="600" text-anchor="middle">AV1</text>
+      <rect x="188" y="109.5" width="35" height="12" rx="6" fill="#ffe0c2"/>
+      <text x="205.5" y="118" fill="#241f1b" font-size="6.5" font-weight="800" text-anchor="middle">Download</text>
+    </g>
+</symbol>
+</svg>
+  <a class="skip-link" href="#main-stage">Skip to current section</a>
+
+  <!-- Floating chrome (no header bar) -->
+  <div class="float-prev">
+    <button type="button" class="nav-arrow-btn prev-btn" id="nav-prev" hidden>
+      <span class="nav-arrow-swap">
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-up"/></svg>
+        <span class="nav-arrow-label" data-prev-label>go back</span>
+      </span>
+    </button>
+  </div>
+
+  <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Open section menu" aria-controls="sidebar" aria-expanded="false">
+    <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+  </button>
+
+  <div class="social-float">
+    <a class="mark-link" href="#about" data-go="0" aria-label="Back to About me — Jacob Velasquez" title="About me">
+      <svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg>
+    </a>
+    <a class="social-float-link" href="https://github.com/Git-Monke" target="_blank" rel="noopener" aria-label="Jacob Velasquez on GitHub" title="GitHub">
+      <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+    </a>
+    <a class="social-float-link" href="https://www.linkedin.com/in/gitmonke" target="_blank" rel="noopener" aria-label="Jacob Velasquez on LinkedIn" title="LinkedIn">
+      <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+    </a>
+  </div>
+
+  <!-- Sidebar section navigator -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" id="sidebar" aria-label="Sections">
+    <div class="sidebar-head">
+      <span class="sidebar-label">Sections</span>
+      <button type="button" class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close section menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <nav class="side-nav" aria-label="Site sections">
+      <button type="button" class="side-link" data-go="0" aria-current="page"><span class="side-dot" aria-hidden="true"></span><span class="side-name">About me</span></button>
+      <button type="button" class="side-link" data-go="1"><span class="side-dot" aria-hidden="true"></span><span class="side-name">Churn</span></button>
+      <button type="button" class="side-link" data-go="2"><span class="side-dot" aria-hidden="true"></span><span class="side-name">go-yt-sum</span></button>
+      <button type="button" class="side-link" data-go="3"><span class="side-dot" aria-hidden="true"></span><span class="side-name">AI Task Manager</span></button>
+      <button type="button" class="side-link" data-go="4"><span class="side-dot" aria-hidden="true"></span><span class="side-name">Rust-Raytracing</span></button>
+      <button type="button" class="side-link" data-go="5"><span class="side-dot" aria-hidden="true"></span><span class="side-name">gold_2</span></button>
+      <button type="button" class="side-link" data-go="6"><span class="side-dot" aria-hidden="true"></span><span class="side-name">Contact</span></button>
+    </nav>
+    <div class="sidebar-foot">
+      <a class="replay-link" href="?intro">
+        <svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>
+        <span>Replay intro</span>
+      </a>
+      <p class="sidebar-credit">Vanilla HTML, CSS &amp; JS.</p>
+    </div>
+  </aside>
+
+  <!-- Full-window screens -->
+  <main class="stage" id="main-stage">
+
+    <!-- 0. ABOUT ME -->
+    <section class="screen" id="screen-about" data-screen="0" data-theme="personal" data-label="About me" data-dest="about me" data-hash="about" aria-labelledby="about-title">
+      <div class="screen-scroll">
+        <div class="hello-pad">
+          <div class="hello-inner">
+            <div class="hello-copy">
+              <h1 class="hello-title" id="about-title"><span class="hello-hello">Hi, I'm </span><span class="brand-name brand-jacob" data-intro-jacob>Jacob</span><span class="accent-text hello-period">.</span></h1>
+              <p class="hero-line" data-hero-beat><span class="line-lead">Data Science student at San José State University.</span> Most of what I know I taught myself by building software I actually wanted to use.</p>
+              <p class="hero-line" data-hero-beat><span class="line-lead">Automation and full-stack development are my home turf.</span> Go and Rust backends, TypeScript and React frontends, and the Python and shell glue in between.</p>
+              <p class="hero-line" data-hero-beat><span class="line-lead">I care about open source and owning my stack.</span> Self-hosted media, local AI tools, developer tools, and systems written from scratch — code you can read, run, and build on.</p>
+            </div>
+            <div class="portrait-space" aria-hidden="true">
+              <div class="portrait-floor"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. CHURN -->
+    <section class="screen" id="screen-churn" data-screen="1" data-theme="churn" data-label="Churn" data-dest="Churn" data-hash="churn" aria-labelledby="churn-title" inert>
+      <div class="screen-scroll">
+        <div class="screen-pad">
+          <div class="pitch" data-pitch>
+            <div class="pitch-grid">
+              <div class="pitch-copy">
+                <h2 class="pitch-title accent-text" id="churn-title">Churn</h2>
+                <p class="pitch-subhead">One frontend for your media stack.</p>
+                <p class="pitch-tagline">for those who hate streaming apps, and love open source.</p>
+                <p class="pitch-lede">One interface for search, downloads, and playback on top of Jellyfin, Sonarr, Radarr, Prowlarr, and qBittorrent. Torrents stay inside a fail-closed VPN; everyone else just presses Play.</p>
+                <div class="pitch-actions">
+                  <button type="button" class="button primary" data-learn-more><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Learn more</button>
+                  <a class="button" href="https://git-monke.github.io/churn/" target="_blank" rel="noopener">Official Churn site<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                  <a class="button" href="https://github.com/Git-Monke/churn" target="_blank" rel="noopener">GitHub</a>
+                </div>
+                <p class="learn-hint">A short visual story — from why it exists to how it works, one step at a time.</p>
+                <div class="cmd-bar">
+                  <code>curl -fsSL https://raw.githubusercontent.com/Git-Monke/churn/main/install.sh | sudo sh</code>
+                  <button type="button" class="cmd-copy" data-copy-cmd="curl -fsSL https://raw.githubusercontent.com/Git-Monke/churn/main/install.sh | sudo sh"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+                </div>
+              </div>
+              <div class="pitch-visual churn-world">
+                <div class="browser" data-churn-browser aria-label="Interactive Churn preview">
+            <div class="browser-bar">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="browser-url"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>media.local:4000</span>
+              <span class="avatar" aria-hidden="true">J</span>
+            </div>
+            <div class="app-top">
+              <div class="app-tabs" role="tablist" aria-label="Churn preview tabs">
+                <button type="button" role="tab" id="ch-tab-search" aria-controls="ch-panel-search" aria-selected="true" data-tab="search">Search</button>
+                <button type="button" role="tab" id="ch-tab-library" aria-controls="ch-panel-library" aria-selected="false" tabindex="-1" data-tab="library">Library <span class="tab-count">2</span></button>
+                <button type="button" role="tab" id="ch-tab-player" aria-controls="ch-panel-player" aria-selected="false" tabindex="-1" data-tab="player">Player</button>
+              </div>
+              <span class="app-vpn-pill"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>VPN on</span>
+            </div>
+
+            <div class="app-panel" role="tabpanel" id="ch-panel-search" aria-labelledby="ch-tab-search" data-panel="search">
+              <div class="search-row">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <span class="search-query">The Odyssey</span>
+                <span class="search-source">Prowlarr</span>
+              </div>
+              <div class="search-meta">
+                <div class="chip-group" role="group" aria-label="Filter sample releases by quality">
+                  <button type="button" class="chip is-active" data-quality="all" aria-pressed="true">All</button>
+                  <button type="button" class="chip" data-quality="2160p" aria-pressed="false">2160p</button>
+                  <button type="button" class="chip" data-quality="1080p" aria-pressed="false">1080p</button>
+                  <button type="button" class="chip" data-quality="720p" aria-pressed="false">720p</button>
+                </div>
+                <span class="indexer-count">7 of 7 indexers finished</span>
+              </div>
+              <ul class="release-list">
+                <li class="release" data-res="1080p">
+                  <div class="release-info">
+                    <div class="release-title-row"><strong>The Odyssey</strong><span class="pill pill-best">Best match</span><span class="pill pill-direct">Plays directly</span></div>
+                    <p class="rel-meta"><span>1080p BluRay x264 · AAC 5.1</span><span>12.4 GB · 842 seeders</span></p>
+                  </div>
+                  <button type="button" class="dl-btn" data-title="The Odyssey" data-detail="1080p BluRay · 12.4 GB"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span class="dl-label">Download</span></button>
+                </li>
+                <li class="release" data-res="2160p">
+                  <div class="release-info">
+                    <div class="release-title-row"><strong>The Odyssey</strong><span class="pill pill-tier">2160p</span><span class="pill pill-convert">Converts video (AV1)</span></div>
+                    <p class="rel-meta"><span>2160p WEB-DL · AV1 EAC3</span><span>18.1 GB · 510 seeders</span></p>
+                  </div>
+                  <button type="button" class="dl-btn" data-title="The Odyssey (2160p)" data-detail="2160p WEB-DL · 18.1 GB"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span class="dl-label">Download</span></button>
+                </li>
+                <li class="release" data-res="1080p">
+                  <div class="release-info">
+                    <div class="release-title-row"><strong>Arrival</strong><span class="pill pill-tier">1080p</span><span class="pill pill-convert">Converts audio (DTS)</span></div>
+                    <p class="rel-meta"><span>1080p BluRay x264 · DTS-HD MA</span><span>11.8 GB · 394 seeders</span></p>
+                  </div>
+                  <button type="button" class="dl-btn" data-title="Arrival" data-detail="1080p BluRay · 11.8 GB"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span class="dl-label">Download</span></button>
+                </li>
+                <li class="release" data-res="720p">
+                  <div class="release-info">
+                    <div class="release-title-row"><strong>The Odyssey</strong><span class="pill pill-tier">720p</span><span class="pill pill-direct">Plays directly</span></div>
+                    <p class="rel-meta"><span>720p HDTV x264 · AAC</span><span>4.2 GB · 208 seeders</span></p>
+                  </div>
+                  <button type="button" class="dl-btn" data-title="The Odyssey (720p)" data-detail="720p HDTV · 4.2 GB"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span class="dl-label">Download</span></button>
+                </li>
+              </ul>
+              <div class="sim-banner">
+                <p><span class="sim-dot" aria-hidden="true"></span><span data-banner-text aria-live="polite">Pick a release to send it straight to qBittorrent.</span></p>
+                <button type="button" class="sim-action" data-banner-action hidden>View Library</button>
+              </div>
+            </div>
+
+            <div class="app-panel" role="tabpanel" id="ch-panel-library" aria-labelledby="ch-tab-library" data-panel="library" hidden>
+              <div class="panel-section-head"><h3>Library</h3><span class="panel-muted" data-lib-summary>2 items</span></div>
+              <ul class="dl-list" data-dl-list>
+                <li class="dl-item">
+                  <div class="dl-item-top"><span>Severance S02E04</span><span class="dl-pct">68%</span></div>
+                  <div class="progress-track"><div class="progress-bar" style="width:68%"></div></div>
+                  <div class="dl-item-sub"><span>1080p WEB-DL</span><span>Downloading · qBittorrent</span></div>
+                </li>
+                <li class="dl-item">
+                  <div class="dl-item-top"><span>Arrival (2016)</span><span class="dl-pct ready">Ready</span></div>
+                  <div class="progress-track"><div class="progress-bar ready" style="width:100%"></div></div>
+                  <div class="dl-item-sub"><span>1080p BluRay</span><span>In Jellyfin</span></div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="app-panel" role="tabpanel" id="ch-panel-player" aria-labelledby="ch-tab-player" data-panel="player" hidden>
+              <div class="player-frame">
+                <svg class="player-art" viewBox="0 0 640 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#2a1d16"/><stop offset="0.55" stop-color="#8b522e"/><stop offset="1" stop-color="#e8a86b"/>
+                    </linearGradient>
+                    <radialGradient id="sun-grad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0" stop-color="#fff2dc"/><stop offset="0.4" stop-color="#ffd6a3" stop-opacity="0.85"/><stop offset="1" stop-color="#ffd6a3" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="640" height="330" fill="url(#sky-grad)"/>
+                  <circle cx="410" cy="168" r="120" fill="url(#sun-grad)"/>
+                  <circle cx="410" cy="168" r="38" fill="#ffe8c8"/>
+                  <path d="M0 205 Q140 150 310 200 T640 186 L640 330 L0 330 Z" fill="#6b3d24"/>
+                  <path d="M0 248 Q190 195 390 244 T640 232 L640 330 L0 330 Z" fill="#3e2519"/>
+                  <path d="M0 286 Q220 254 430 290 T640 280 L640 330 L0 330 Z" fill="#241711"/>
+                </svg>
+                <div class="player-top">
+                  <div class="player-now"><strong>The Odyssey</strong><span data-player-state>1080p · Direct Play</span></div>
+                  <span class="stream-badge">Direct Play</span>
+                </div>
+                <div class="player-controls">
+                  <button type="button" class="player-toggle" data-play-toggle aria-label="Pause preview" aria-pressed="true">
+                    <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+                  </button>
+                  <span class="player-time">25:42 / 2:22:10</span>
+                  <div class="seek-track" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="browser-foot">
+              <span class="sample-note"><span class="sample-dot" aria-hidden="true"></span>Sample data · simulated in your browser</span>
+              <span>Churn interactive preview</span>
+            </div>
+          </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="churn-story" data-story hidden aria-label="The story behind Churn">
+            <button type="button" class="story-exit" data-story-exit aria-keyshortcuts="Escape">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>Back to pitch</span>
+            </button>
+
+            <div class="story-stage">
+              <div class="story-scene problem-scene" data-story-scene="0" aria-live="polite">
+                <h3 class="problem-title" data-sbeat>So what was the problem?</h3>
+                <div class="pirate-vignette" data-pirate aria-hidden="true">
+                  <svg class="pirate-svg" viewBox="0 0 340 220" focusable="false">
+                    <g class="pv-waves pv-waves-back"><path class="pv-wave pv-wave-back" d="M -160 182 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 "/></g>
+                    <g class="pv-ship-bob"><g class="pv-ship">
+                      <path class="pv-mast" d="M170 36v96"/>
+                      <path class="pv-flag" d="M173 30 Q193 23 213 31 L213 48 Q193 40 173 47 Z"/>
+                      <g transform="translate(193 35)"><path fill="#d6a67b" d="M-4.8 -0.9 C-4.8 -4.6 -2.8 -6.3 0 -6.3 C2.8 -6.3 4.8 -4.6 4.8 -0.9 C4.8 0.9 3.9 1.9 3 2.5 L3 4.6 C3 5.3 2.5 5.6 1.8 5.6 H-1.8 C-2.5 5.6 -3 5.3 -3 4.6 L-3 2.5 C-3.9 1.9 -4.8 0.9 -4.8 -0.9 Z"/><circle cx="-1.95" cy="-0.85" r="1.3" fill="#ffe0c2"/><circle cx="1.95" cy="-0.85" r="1.3" fill="#ffe0c2"/><rect x="-2.0" y="3.0" width="1.1" height="2.1" rx="0.35" fill="#ffe0c2"/><rect x="-0.55" y="3.0" width="1.1" height="2.1" rx="0.35" fill="#ffe0c2"/><rect x="0.9" y="3.0" width="1.1" height="2.1" rx="0.35" fill="#ffe0c2"/></g>
+                      <path class="pv-sail" d="M124 62 Q124 53 133 53 H207 Q216 53 216 62 Q227 88 218 113 Q217 122 208 122 H132 Q123 122 122 113 Q113 88 124 62 Z"/>
+                      <path class="pv-hull" d="M80 128 H258 C270 128 274 134 269 144 C258 169 242 177 218 177 H122 C98 177 82 169 71 144 C66 134 70 128 80 128 Z"/>
+                    </g></g>
+                    <g class="pv-waves pv-waves-front"><path class="pv-water-fill" d="M -160 169 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0  L 1120 250 L -160 250 Z"/><path class="pv-wave pv-wave-front" d="M -160 169 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 c 13.33 -11 26.67 -11 40 0 s 26.67 11 40 0 "/></g>
+                  </svg>
+                </div>
+                <div class="problem-copy">
+                  <p class="problem-lead" data-sbeat>Torrenting media is my favorite way to watch shows and movies.</p>
+                  <p class="problem-turn" data-sbeat>However, there are issues…</p>
+                  <ul class="problem-issues">
+                    <li class="issue-line" data-sbeat>Ensuring you're secured with a VPN</li>
+                    <li class="issue-line issue-hops" data-sbeat>
+                      <span class="hops-text">Getting something new requires page hopping:</span>
+                      <span class="sr-only">VPN on, then torrent site, then qBit, then Jellyfin, then media player</span>
+                      <span class="hop-chain" aria-hidden="true"><span class="hop-step hop-vpn"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>VPN on</span><svg class="icon hop-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="hop-step">torrent site</span><svg class="icon hop-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="hop-step">qBit</span><svg class="icon hop-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="hop-step">Jellyfin</span><svg class="icon hop-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="hop-step">media player</span></span>
+                    </li>
+                    <li class="issue-line" data-sbeat>Setups being finicky</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="story-build" data-story-build hidden>
+                <div class="story-copy" aria-live="polite">
+                  <div class="bulb-row" data-bulb-row hidden>
+                    <span class="bulb-box" data-bulb-box><svg class="bulb-svg" viewBox="0 0 36 36" aria-hidden="true">
+  <circle class="bulb-halo" cx="18" cy="15" r="16"/>
+  <g class="bulb-rays" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+    <path d="M18 1.5v3M6.8 5.2l2 2.2M29.2 5.2l-2 2.2M2.5 14.5h3M30.5 14.5h3"/>
+  </g>
+  <path class="bulb-glass" d="M18 5.5a9.2 9.2 0 0 0-5.2 16.8c.9.65 1.45 1.55 1.7 2.7h7c.25-1.15.8-2.05 1.7-2.7A9.2 9.2 0 0 0 18 5.5z"/>
+  <path class="bulb-filament" d="M15 14.5l3 3.6 3-3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="bulb-base" d="M14.5 27.5h7M15.8 30.5h4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+</svg></span>
+                    <span class="bulb-text" data-bulb-text>Here's what I realized</span>
+                  </div>
+                  <p class="story-copy-line" data-story-copy></p>
+                </div>
+
+                <div class="stack-stage" data-stack-stage>
+                  <div class="pull-zone" data-pull-zone>
+                    <div class="docker-whale" data-docker-whale><svg class="docker-whale-svg" viewBox="0 0 152 94" role="img" aria-label="Docker whale">
+  <g fill="#2496ED"><rect x="34" y="20" width="12" height="12" rx="1.8"/><rect x="49" y="20" width="12" height="12" rx="1.8"/><rect x="64" y="20" width="12" height="12" rx="1.8"/><rect x="79" y="20" width="12" height="12" rx="1.8"/><rect x="94" y="20" width="12" height="12" rx="1.8"/><rect x="56.5" y="5" width="12" height="12" rx="1.8"/><rect x="71.5" y="5" width="12" height="12" rx="1.8"/></g>
+  <path fill="#2496ED" d="M27 34C23 27 18 18 23 16c4-1.4 9 3.8 11.6 7.8 3-4 8.4-5.2 9.6-1.2 1 3.6-3.4 9-6 11.4H124c8 0 13.5 4.8 12.5 14.5C134.5 64 117 74 86 74c-31 0-53-9.5-60.5-23.5l-9.5-3.2c-5-1.8-4.6-7.3 1-7.3H27z"/>
+  <path d="M6 73.5c12-4.5 24-4.5 36 0s24 4.5 36 0 24-4.5 36 0 24 4.5 34 0" fill="none" stroke="var(--bg)" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="123" cy="46" r="2.2" fill="#14110f"/>
+</svg></div>
+                  </div>
+
+                  <div class="stack-outer" data-stack-outer>
+                    <div class="churn-box" data-churn-box>
+                      <span class="churn-box-label" data-churn-box-label>Churn</span>
+                      <div class="churn-inner">
+                        <div class="churn-services" data-churn-services>
+                          <div class="vpn-box" data-vpn-box>
+                            <span class="vpn-box-label">VPN</span>
+                            <div class="svc-row" data-vpn-set>
+                    <div class="svc svc-vpn" data-svc="prowlarr" style="--ii:0"><span class="svc-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></span><strong>Prowlarr</strong><span class="svc-sub">Searches torrents</span></div>
+                    <div class="svc svc-vpn" data-svc="qbit" style="--ii:1"><span class="svc-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19.5h14"/></svg></span><strong>qBittorrent</strong><span class="svc-sub">Downloads media</span></div>
+                    <div class="svc svc-vpn" data-svc="gluetun" style="--ii:2"><span class="svc-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 7.9-7.5 9.5-4.3-1.6-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></span><strong>Gluetun</strong><span class="svc-sub">VPN tunnel</span></div>
+                            </div>
+                          </div>
+                          <div class="svc-row" data-other-set>
+                    <div class="svc" data-svc="sonarr" style="--ii:3"><span class="svc-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="13" rx="2.5"/><path d="M8 21h8M10.5 17.5V21M13.5 17.5V21M10 9l4.5 2.5L10 14z"/></svg></span><strong>Sonarr</strong><span class="svc-sub">Tracks TV shows</span></div>
+                    <div class="svc" data-svc="radarr" style="--ii:4"><span class="svc-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M7.5 4.5V9M12 4.5V9M16.5 4.5V9"/></svg></span><strong>Radarr</strong><span class="svc-sub">Tracks movies</span></div>
+                    <div class="svc" data-svc="jellyfin" style="--ii:5"><span class="svc-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="17" rx="4"/><path d="M9.5 8.2l6 3.8-6 3.8z"/></svg></span><strong>Jellyfin</strong><span class="svc-sub">Manages media</span></div>
+                          </div>
+                        </div>
+                        <div class="backend-slot" data-backend-slot hidden>
+                          <div class="backend-box" data-backend-box>
+                            <span class="backend-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h5M11 17h5"/></svg></span>
+                            <strong>Backend</strong>
+                            <span>inside Churn</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="frontends-col" data-frontends-col hidden>
+  <div class="target-dev" data-target="browser">
+    <svg class="device-svg device-browser" viewBox="0 0 236 126" role="img" aria-label="Browser running the Churn web interface"><use href="#mini-churn-art"/></svg>
+  </div>
+  <div class="target-dev" data-target="phone">
+    <svg class="device-svg device-phone" viewBox="0 0 112 176" role="img" aria-label="Phone running the Churn mobile interface">
+  <rect x="3" y="2" width="106" height="172" rx="18" fill="#100e0c" stroke="rgba(255,224,194,0.44)" stroke-width="1.6"/>
+  <rect x="7.5" y="17" width="97" height="148" rx="10" fill="#1b1714"/>
+
+  <text x="13" y="31" fill="#ffe0c2" font-size="11.5" font-weight="800" font-family="sans-serif">Churn</text>
+  <rect x="75" y="21" width="26" height="12" rx="6" fill="rgba(142,194,148,0.16)"/>
+  <text x="88" y="29.5" fill="#9cc5a0" font-size="6.8" font-weight="700" text-anchor="middle" font-family="sans-serif">VPN</text>
+  <rect x="12" y="40" width="88" height="15" rx="5" fill="#241f1b" stroke="rgba(255,224,194,0.14)" stroke-width="1"/>
+  <text x="19" y="50.5" fill="#f4ece4" font-size="8" font-weight="600" font-family="sans-serif">The Odyssey</text>
+  <g>
+    <rect x="11" y="62" width="90" height="23" rx="6" fill="rgba(255,224,194,0.05)"/>
+    <text x="17" y="71.5" fill="#f4ece4" font-size="7.4" font-weight="700" font-family="sans-serif">1080p BluRay</text>
+    <text x="17" y="80.5" fill="#b3a79c" font-size="6.2" font-family="monospace">12.4 GB · 842</text>
+    <circle cx="90" cy="73.5" r="7" fill="#ffe0c2"/>
+    <path d="M88 70v7l5-3.5z" fill="#241f1b"/>
+  </g>
+  <g>
+    <rect x="11" y="89" width="90" height="23" rx="6" fill="rgba(255,224,194,0.05)"/>
+    <text x="17" y="98.5" fill="#f4ece4" font-size="7.4" font-weight="700" font-family="sans-serif">2160p WEB</text>
+    <text x="17" y="107.5" fill="#b3a79c" font-size="6.2" font-family="monospace">18.1 GB · 510</text>
+    <rect x="80" y="95" width="18" height="11" rx="5.5" fill="#ffe0c2"/>
+    <path d="M87 97.5v6M85 101l2 2 2-2" stroke="#241f1b" stroke-width="1.2" fill="none"/>
+  </g>
+  <g>
+    <rect x="11" y="116" width="90" height="23" rx="6" fill="rgba(255,224,194,0.05)"/>
+    <text x="17" y="125.5" fill="#f4ece4" font-size="7.4" font-weight="700" font-family="sans-serif">Arrival</text>
+    <text x="17" y="134.5" fill="#9cc5a0" font-size="6.2" font-family="monospace">In Library</text>
+    <circle cx="90" cy="127.5" r="7" fill="#ffe0c2"/>
+    <path d="M88 124v7l5-3.5z" fill="#241f1b"/>
+  </g>
+  <path d="M11 148h90" stroke="rgba(255,224,194,0.12)" stroke-width="1"/>
+  <text x="24" y="161" fill="#ffe0c2" font-size="6.8" font-weight="700" text-anchor="middle" font-family="sans-serif">Search</text>
+  <text x="56" y="161" fill="#b3a79c" font-size="6.8" text-anchor="middle" font-family="sans-serif">Library</text>
+  <text x="88" y="161" fill="#b3a79c" font-size="6.8" text-anchor="middle" font-family="sans-serif">Player</text>
+  <rect x="37" y="8.5" width="38" height="5" rx="2.5" fill="#2e2722"/>
+  <rect x="37" y="168.5" width="38" height="3" rx="1.5" fill="rgba(255,224,194,0.36)"/>
+    </svg>
+  </div>
+  <div class="target-dev" data-target="tv">
+    <svg class="device-svg device-tv" viewBox="0 0 206 130" role="img" aria-label="TV running the Churn app">
+  <rect x="2" y="2" width="202" height="118" rx="9" fill="#100e0c" stroke="rgba(255,224,194,0.38)" stroke-width="1.5"/>
+  <g transform="translate(5 6)">
+    <rect x="2" y="2" width="192" height="108" rx="12" fill="#1b1714" stroke="rgba(255,224,194,0.3)" stroke-width="1.5"/>
+    <text x="13" y="19" fill="#ffe0c2" font-size="10" font-weight="800" font-family="sans-serif">Churn</text>
+    <text x="64" y="19" fill="#b3a79c" font-size="7.5" font-family="sans-serif">Library</text>
+    <rect x="158" y="9" width="28" height="13" rx="6.5" fill="rgba(142,194,148,0.16)"/>
+    <text x="172" y="18.3" fill="#9cc5a0" font-size="6.4" font-weight="700" text-anchor="middle" font-family="sans-serif">VPN</text>
+    <rect x="11" y="26" width="174" height="44" rx="8" fill="#2c211a"/>
+    <circle cx="166" cy="48" r="22" fill="rgba(232,190,130,0.14)"/>
+    <text x="19" y="43" fill="#f4ece4" font-size="10.5" font-weight="800" font-family="sans-serif">The Odyssey</text>
+    <rect x="19" y="50" width="38" height="13" rx="6.5" fill="#ffe0c2"/>
+    <path d="M28 53v7l5-3.5z" fill="#241f1b"/>
+    <text x="35" y="59.2" fill="#241f1b" font-size="6.2" font-weight="800" font-family="sans-serif">Play</text>
+    <g>
+    <rect x="11" y="77" width="54" height="25" rx="5" fill="rgba(255,224,194,0.07)" stroke="rgba(255,224,194,0.22)"/>
+    <text x="38" y="92" fill="#f4ece4" font-size="6.8" font-weight="600" text-anchor="middle" font-family="sans-serif">1080p</text>
+    </g>
+    <g>
+    <rect x="71" y="77" width="54" height="25" rx="5" fill="rgba(255,224,194,0.05)"/>
+    <text x="98" y="92" fill="#b3a79c" font-size="6.8" font-weight="600" text-anchor="middle" font-family="sans-serif">4K AV1</text>
+    </g>
+    <g>
+    <rect x="131" y="77" width="54" height="25" rx="5" fill="rgba(255,224,194,0.05)"/>
+    <text x="158" y="92" fill="#b3a79c" font-size="6.8" font-weight="600" text-anchor="middle" font-family="sans-serif">Library</text>
+    </g>
+  </g>
+  <circle cx="103" cy="117" r="1.2" fill="#9cc5a0"/>
+  <rect x="95" y="120" width="16" height="5" fill="#14110f"/>
+  <rect x="79" y="124" width="48" height="4" rx="2" fill="#241f1b" stroke="rgba(255,224,194,0.26)" stroke-width="0.8"/>
+    </svg>
+  </div>
+</div>
+
+                    <svg class="story-wires" data-story-wires aria-hidden="true"></svg>
+                  </div>
+                </div>
+
+                <div class="finale-stage" data-finale-stage hidden>
+                  <h3 class="fin-title" data-fin-beat>So that's exactly what I built!</h3>
+                  <div class="fin-video-block" data-fin-beat>
+                    <p class="fin-label">Check out this video demo:</p>
+                    <!-- Paste a YouTube URL or 11-character video ID into data-youtube-id; the embed mounts when this scene opens. -->
+                    <div class="fin-video-frame" data-yt-embed data-youtube-id="">
+                      <div class="fin-video-poster" aria-hidden="true">
+                        <span class="fin-play-ring"><svg class="icon"><use href="#i-play"/></svg></span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="fin-link-row" data-fin-beat>
+                    <a class="fin-site-link" href="https://git-monke.github.io/churn/" target="_blank" rel="noopener">Or visit the official website here<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="story-bottom">
+              <p class="story-continue" data-story-continue hidden><span>Click anywhere to continue</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></p>
+              <div class="story-actions" data-story-actions hidden>
+                <button type="button" class="button" data-story-replay><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>Replay story</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GO-YT-SUM -->
+    <section class="screen" id="screen-goyt" data-screen="2" data-theme="goyt" data-label="go-yt-sum" data-dest="go-yt-sum" data-hash="go-yt-sum" aria-labelledby="goyt-title" inert>
+      <div class="screen-scroll">
+        <div class="screen-pad">
+          <div class="pitch" data-pitch>
+            <div class="pitch-grid">
+              <div class="pitch-copy">
+                <h2 class="pitch-title" id="goyt-title">go-yt-sum</h2>
+                <p class="pitch-subhead">Local YouTube summaries. <span class="accent-text">Pay only for what you use.</span></p>
+                <p class="pitch-lede">A self-hosted YouTube summarizer in Go with a React frontend. Pulls captions or transcribes audio with Groq, builds a timestamped chapter summary, and lets you ask follow-up questions about the video.</p>
+                <div class="tag-row left">
+                  <span class="tag">Go</span><span class="tag">TypeScript + React</span><span class="tag">Groq</span><span class="tag">yt-dlp</span><span class="tag">Docker</span>
+                </div>
+                <div class="pitch-actions">
+                  <button type="button" class="button primary" data-learn-more><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Learn more</button>
+                  <a class="button" href="https://github.com/Git-Monke/go-yt-sum" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+                </div>
+                <p class="learn-hint">Three chapters — Inspiration, Design philosophy, Result.</p>
+                <div class="cmd-bar">
+                  <code>docker compose up -d</code>
+                  <span class="cmd-note">port 3210</span>
+                  <button type="button" class="cmd-copy" data-copy-cmd="docker compose up -d"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+                </div>
+              </div>
+              <div class="pitch-visual">
+                <figure class="shot-frame shot-frame--goyt">
+                  <img src="assets/go-yt-sum.webp" alt="go-yt-sum app showing a YouTube video and timestamped AI summary on the left and an interactive Q&A chat on the right" width="1200" height="899" loading="eager" decoding="async">
+                </figure>
+                <p class="shot-caption">Actual application screenshot — chapter summary beside the player, Q&amp;A beside that.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="walk" data-walk hidden>
+            <div class="walk-top">
+              <div class="walk-crumb"><span class="walk-proj">go-yt-sum</span><span class="walk-sep" aria-hidden="true">/</span><span class="walk-mode-label" data-walk-state>Guided tour</span></div>
+              <div class="walk-controls">
+                <button type="button" class="walk-ctrl" data-walk-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>Back</span></button>
+                <button type="button" class="walk-ctrl" data-walk-toggle><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button>
+                <button type="button" class="walk-ctrl primary-ctrl" data-walk-next><span data-next-text>Next</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+                <button type="button" class="walk-ctrl exit-ctrl" data-walk-exit><span>Pitch</span><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </div>
+            <div class="walk-steps" role="tablist" aria-label="Walkthrough chapters">
+              <button type="button" class="walk-step-btn" data-wstep-btn="0" role="tab">Inspiration</button>
+              <button type="button" class="walk-step-btn" data-wstep-btn="1" role="tab">Design philosophy</button>
+              <button type="button" class="walk-step-btn" data-wstep-btn="2" role="tab">Result</button>
+            </div>
+            <div class="walk-stage-area" aria-live="off">
+              <!-- Stage 0: Inspiration -->
+              <div class="walk-panel" data-wpanel="0">
+                <h3 class="walk-title">A 45-minute talk often hides the 3 minutes you actually needed.</h3>
+                <div class="walk-body">
+                  <div class="versus-grid">
+                    <div class="versus-card bad" data-wbeat>
+                      <span class="versus-label">Without a summary</span>
+                      <strong>Scrub, guess, rewind.</strong>
+                      <p>Sit through intros, tangents, and sponsor reads hoping the one section you care about comes up soon.</p>
+                    </div>
+                    <div class="versus-card good" data-wbeat>
+                      <span class="versus-label">With go-yt-sum</span>
+                      <strong>Read the chapters. Jump to the minute.</strong>
+                      <p>Get the structure of the video with exact timestamps, then drop into the player only where it matters.</p>
+                    </div>
+                  </div>
+                  <blockquote class="quote-card" data-wbeat>
+                    <p>“Uses yt-dlp and groq for fast, local summarization with better results. Pay only for what you use and nothing more.”</p>
+                    <footer>— Project README. Self-hosted locally instead of paying a monthly subscription wrapper, with models you choose yourself.</footer>
+                  </blockquote>
+                </div>
+              </div>
+
+              <!-- Stage 1: Design philosophy -->
+              <div class="walk-panel" data-wpanel="1" hidden>
+                <h3 class="walk-title">Use captions when they're there. Fall back to audio when they're not.</h3>
+                <div class="walk-body">
+                  <div class="pipe-grid cols-4">
+                    <div class="pipe-step" data-wbeat>
+                      <span class="pipe-num">1</span>
+                      <strong>Grab subtitles</strong>
+                      <p><code>yt-dlp</code> pulls English subs or auto-subs; Go parses the VTT into timed transcript segments.</p>
+                    </div>
+                    <div class="pipe-step" data-wbeat>
+                      <span class="pipe-num">2</span>
+                      <strong>Or transcribe audio</strong>
+                      <p>No captions? Extract audio, split it into chunks with <code>ffmpeg</code>, and send to Groq's transcription endpoint.</p>
+                    </div>
+                    <div class="pipe-step" data-wbeat>
+                      <span class="pipe-num">3</span>
+                      <strong>Rolling summary</strong>
+                      <p>Folds each transcript chunk into the running summary with Groq so long videos build on earlier context.</p>
+                    </div>
+                    <div class="pipe-step" data-wbeat>
+                      <span class="pipe-num">4</span>
+                      <strong>Stream answers</strong>
+                      <p>A Q&amp;A chat streams responses from Groq grounded in the transcript. Summarization, chat, and transcription models are configurable.</p>
+                    </div>
+                  </div>
+                  <div class="code-strip" data-wbeat>
+                    <span class="code-file">backend/adapters/summarize.go</span>
+                    <code>"Here is the current summary. Combine it with the transcription below to form a more complete summary..."</code>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stage 2: Result -->
+              <div class="walk-panel" data-wpanel="2" hidden>
+                <h3 class="walk-title">The video on the left. Its structure and answers on the right.</h3>
+                <div class="walk-body split-result">
+                  <div class="annotated-shot annotated-shot--goyt">
+                    <img src="assets/go-yt-sum.webp" alt="go-yt-sum interface" width="1200" height="899" loading="eager" decoding="async">
+                    <div class="region-box" style="left:4.5%;top:57%;width:53.5%;height:37%" data-wbeat data-beat-key="goyt-sum" aria-hidden="true"></div>
+                    <div class="region-box" style="left:59.5%;top:14%;width:35%;height:69%" data-wbeat data-beat-key="goyt-chat" aria-hidden="true"></div>
+                    <div class="region-box" style="left:59.5%;top:85.5%;width:35%;height:8.5%" data-wbeat data-beat-key="goyt-ask" aria-hidden="true"></div>
+                  </div>
+                  <div class="annotated-notes">
+                    <div class="note-card" data-wbeat data-beat-key="goyt-sum">
+                      <strong>Chaptered, timestamped summary</strong>
+                      <p>Sections like <code>1. Opening &amp; Set-up [00:01-00:23]</code> show exactly where each idea starts and ends in the video.</p>
+                    </div>
+                    <div class="note-card" data-wbeat data-beat-key="goyt-chat">
+                      <strong>Q&amp;A grounded in the video</strong>
+                      <p>Ask <em>“Elaborate on S?”</em> and get an answer built from the transcript — not a generic guess.</p>
+                    </div>
+                    <div class="note-card" data-wbeat data-beat-key="goyt-ask">
+                      <strong>Ask the next question immediately</strong>
+                      <p>Follow up right in the thread while you watch. Pre-built Docker image runs with one command.</p>
+                    </div>
+                    <div class="result-actions compact" data-wbeat>
+                      <a class="button primary" href="https://github.com/Git-Monke/go-yt-sum" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>View go-yt-sum on GitHub</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AI TASK MANAGER 3 -->
+    <section class="screen" id="screen-task" data-screen="3" data-theme="task" data-label="AI Task Manager" data-dest="AI Task Manager" data-hash="ai-task-manager" aria-labelledby="task-title" inert>
+      <div class="screen-scroll">
+        <div class="screen-pad">
+          <div class="pitch" data-pitch>
+            <div class="pitch-grid">
+              <div class="pitch-copy">
+                <h2 class="pitch-title" id="task-title">AI Task Manager <span class="serif-accent">3</span></h2>
+                <p class="pitch-subhead">A project management system <span class="serif-accent accent-text">built for use with coding LLMs.</span></p>
+                <p class="pitch-lede">A full web app — workspaces, Kanban boards, lists, checklists, and realtime updates — paired with an MCP server so coding agents plan and update tasks in the exact same workspace you do.</p>
+                <div class="tag-row left">
+                  <span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Supabase / Postgres</span><span class="tag">MCP SDK</span><span class="tag">Tailwind 4</span>
+                </div>
+                <div class="pitch-actions">
+                  <button type="button" class="button primary" data-learn-more><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Learn more</button>
+                  <a class="button" href="https://github.com/Git-Monke/ai-task-manager-3" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+                </div>
+                <p class="learn-hint">Three chapters — Inspiration, Design philosophy, Result.</p>
+              </div>
+              <div class="pitch-visual">
+                <div class="task-board-shell" aria-label="Stylized preview of the Kanban interface">
+                  <div class="tb-bar">
+                    <div class="tb-crumbs"><span>Workspace</span><span class="tb-slash">/</span><strong>Product Launch</strong></div>
+                    <span class="tb-tag">UI mock</span>
+                  </div>
+                  <div class="tb-board">
+                    <div class="tb-col">
+                      <div class="tb-col-head"><span>To do</span><span class="tb-count">3</span></div>
+                      <div class="tb-card"><span class="tb-prio mid"></span>Write CLI integration tests</div>
+                      <div class="tb-card"><span class="tb-prio high"></span>Add priority filter button</div>
+                      <div class="tb-card"><span class="tb-prio low"></span>Copy board as plaintext</div>
+                    </div>
+                    <div class="tb-col">
+                      <div class="tb-col-head"><span>In progress</span><span class="tb-count">2</span></div>
+                      <div class="tb-card agent-card"><span class="tb-agent"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>MCP agent</span>Update Kanban column ordering</div>
+                      <div class="tb-card">Invite workspace members</div>
+                    </div>
+                    <div class="tb-col">
+                      <div class="tb-col-head"><span>Done</span><span class="tb-count">2</span></div>
+                      <div class="tb-card done-card"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Google &amp; GitHub OAuth</div>
+                      <div class="tb-card done-card"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Supabase Realtime sync</div>
+                    </div>
+                  </div>
+                  <div class="tb-foot">Interface mock using the app's real light theme tokens — sand, espresso, and 8px corners.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="walk" data-walk hidden>
+            <div class="walk-top">
+              <div class="walk-crumb"><span class="walk-proj">AI Task Manager 3</span><span class="walk-sep" aria-hidden="true">/</span><span class="walk-mode-label" data-walk-state>Guided tour</span></div>
+              <div class="walk-controls">
+                <button type="button" class="walk-ctrl" data-walk-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>Back</span></button>
+                <button type="button" class="walk-ctrl" data-walk-toggle><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button>
+                <button type="button" class="walk-ctrl primary-ctrl" data-walk-next><span data-next-text>Next</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+                <button type="button" class="walk-ctrl exit-ctrl" data-walk-exit><span>Pitch</span><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </div>
+            <div class="walk-steps" role="tablist" aria-label="Walkthrough chapters">
+              <button type="button" class="walk-step-btn" data-wstep-btn="0" role="tab">Inspiration</button>
+              <button type="button" class="walk-step-btn" data-wstep-btn="1" role="tab">Design philosophy</button>
+              <button type="button" class="walk-step-btn" data-wstep-btn="2" role="tab">Result</button>
+            </div>
+            <div class="walk-stage-area" aria-live="off">
+              <!-- Stage 0: Inspiration -->
+              <div class="walk-panel" data-wpanel="0">
+                <h3 class="walk-title">People plan on boards. Coding agents plan in chat windows. Neither sees the whole picture.</h3>
+                <div class="walk-body">
+                  <div class="versus-grid">
+                    <div class="versus-card" data-wbeat>
+                      <span class="versus-label">Where agents work</span>
+                      <strong>Trapped in one conversation.</strong>
+                      <p>Plans live in a single LLM chat history. Close the session and the plan's context drifts; teammates never see it.</p>
+                    </div>
+                    <div class="versus-card" data-wbeat>
+                      <span class="versus-label">Where people track work</span>
+                      <strong>Boards agents can't reach.</strong>
+                      <p>Traditional trackers are built for clicks and forms, not clean tool calls, structured schemas, or agent-friendly context.</p>
+                    </div>
+                  </div>
+                  <div class="thesis-banner" data-wbeat>
+                    <strong>What if the board you already use is the agent's workspace too?</strong>
+                    <span>One shared hierarchy — <code>Workspaces → Projects → Lists → Items</code> — read and written by both people and MCP-connected coding agents.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stage 1: Design philosophy -->
+              <div class="walk-panel" data-wpanel="1" hidden>
+                <h3 class="walk-title">One Postgres database. Two kinds of user.</h3>
+                <div class="walk-body">
+                  <div class="arch-flow">
+                    <div class="arch-lane">
+                      <div class="arch-box" data-wbeat><strong>Coding agent</strong><span>Claude Code, Cursor, or any MCP client</span></div>
+                      <div class="arch-wire" data-wbeat data-beat-key="wire-mcp"><svg viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 12 H114"/><path d="M108 6 L115 12 L108 18" fill="none"/></svg><small>MCP</small></div>
+                      <div class="arch-box primary-box" data-wbeat><strong>ai-task-manager-mcp</strong><span>cli.js · server.js · zod-validated tools</span></div>
+                      <div class="arch-wire" data-wbeat data-beat-key="wire-db"><svg viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 12 H114"/><path d="M108 6 L115 12 L108 18" fill="none"/></svg><small>SQL</small></div>
+                      <div class="arch-box db-box" data-wbeat data-beat-key="db-node"><strong>Supabase / PostgreSQL</strong><span>Auth · migrations · realtime</span></div>
+                    </div>
+                    <div class="arch-lane second">
+                      <div class="arch-box" data-wbeat><strong>Web interface</strong><span>React 19 · Kanban, list &amp; checklist views</span></div>
+                      <div class="arch-wire" data-wbeat data-beat-key="wire-web"><svg viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 12 H114"/><path d="M108 6 L115 12 L108 18" fill="none"/></svg><small>Supabase JS</small></div>
+                      <div class="arch-box" data-wbeat data-beat-key="web-sync"><strong>Live sync</strong><span>Changes appear in realtime, plus user_view tracks context for MCP</span></div>
+                    </div>
+                  </div>
+                  <div class="tools-block" data-wbeat>
+                    <div class="tool-chips">
+                      <code>createItem</code><code>bulkCreateItems</code><code>startItem</code><code>updateItem</code><code>createList</code><code>deleteItem</code><code>deleteList</code>
+                    </div>
+                    <div class="cmd-bar light-cmd">
+                      <code>npm run mcp:install</code>
+                      <span class="cmd-note">installs global ai-task-manager-mcp</span>
+                      <button type="button" class="cmd-copy" data-copy-cmd="npm run mcp:install"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stage 2: Result -->
+              <div class="walk-panel" data-wpanel="2" hidden>
+                <h3 class="walk-title">Watch an agent claim, work, and finish a task on your board.</h3>
+                <div class="walk-body split-result">
+                  <div class="kanban-live-wrap">
+                    <div class="task-board-shell kanban-live">
+                      <div class="tb-bar"><div class="tb-crumbs"><span>Project</span><span class="tb-slash">/</span><strong>Launch</strong></div><span class="tb-tag">Live state</span></div>
+                      <div class="kl-board">
+                        <div class="kl-col" data-col="todo"><div class="tb-col-head"><span>To do</span></div></div>
+                        <div class="kl-col" data-col="doing"><div class="tb-col-head"><span>In progress</span></div></div>
+                        <div class="kl-col" data-col="done"><div class="tb-col-head"><span>Done</span></div></div>
+                        <div class="kl-moving-card">
+                          <span class="tb-agent"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>MCP agent</span>
+                          <strong>Add OAuth login</strong>
+                        </div>
+                        <div class="kl-slot s1"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="annotated-notes">
+                    <div class="note-card" data-wbeat data-beat-key="k1">
+                      <strong>1. The agent creates the work</strong>
+                      <p>From your editor, the agent calls <code>createItem</code> / <code>bulkCreateItems</code> — the card lands on your real board.</p>
+                    </div>
+                    <div class="note-card" data-wbeat data-beat-key="k2">
+                      <strong>2. <code>startItem</code> moves it into progress</strong>
+                      <p>One tool call flips status in Postgres. Supabase Realtime moves the card on screen — nobody presses refresh.</p>
+                    </div>
+                    <div class="note-card" data-wbeat data-beat-key="k3">
+                      <strong>3. <code>updateItem</code> closes it out</strong>
+                      <p>Mark done and the card lands in Done with the rest of the team watching the same state.</p>
+                    </div>
+                    <div class="result-actions compact" data-wbeat>
+                      <a class="button primary" href="https://github.com/Git-Monke/ai-task-manager-3" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Explore on GitHub</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RUST RAYTRACING -->
+    <section class="screen" id="screen-ray" data-screen="4" data-theme="ray" data-label="Rust-Raytracing" data-dest="Rust-Raytracing" data-hash="rust-raytracing" aria-labelledby="ray-title" inert>
+      <div class="screen-scroll">
+        <div class="screen-pad">
+          <div class="pitch" data-pitch>
+            <div class="pitch-grid">
+              <div class="pitch-copy">
+                <h2 class="pitch-title" id="ray-title">Rust<br>Raytracing</h2>
+                <p class="pitch-subhead">A weekend to learn Rust. <span class="accent-text">Two days of math and light.</span></p>
+                <p class="pitch-lede">Built following <em>Ray Tracing in One Weekend</em> — except the intersection math, light bounces, material behavior, and CPU multithreading were worked out from the math itself rather than copied 1-to-1 from C++.</p>
+                <div class="tag-row left">
+                  <span class="tag">Rust</span><span class="tag">rayon</span><span class="tag">mimalloc</span><span class="tag">CPU rendering</span>
+                </div>
+                <div class="pitch-actions">
+                  <button type="button" class="button primary" data-learn-more><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Learn more</button>
+                  <a class="button" href="https://github.com/Git-Monke/Rust-Raytracing" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+                </div>
+                <p class="learn-hint">Three chapters — Inspiration, Design philosophy, Result.</p>
+              </div>
+              <div class="pitch-visual">
+                <figure class="shot-frame shot-frame--ray">
+                  <img src="assets/rust-raytrace.webp" alt="Ray-traced render with matte green and blue spheres, a reflective gold sphere, and a refractive glass sphere on a checkered ground" width="1000" height="562" loading="eager" decoding="async">
+                </figure>
+                <p class="shot-caption">The final render, after about 2 days of work — ray traced on CPU.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="walk" data-walk hidden>
+            <div class="walk-top">
+              <div class="walk-crumb"><span class="walk-proj">Rust-Raytracing</span><span class="walk-sep" aria-hidden="true">/</span><span class="walk-mode-label" data-walk-state>Guided tour</span></div>
+              <div class="walk-controls">
+                <button type="button" class="walk-ctrl" data-walk-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>Back</span></button>
+                <button type="button" class="walk-ctrl" data-walk-toggle><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button>
+                <button type="button" class="walk-ctrl primary-ctrl" data-walk-next><span data-next-text>Next</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+                <button type="button" class="walk-ctrl exit-ctrl" data-walk-exit><span>Pitch</span><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </div>
+            <div class="walk-steps" role="tablist" aria-label="Walkthrough chapters">
+              <button type="button" class="walk-step-btn" data-wstep-btn="0" role="tab">Inspiration</button>
+              <button type="button" class="walk-step-btn" data-wstep-btn="1" role="tab">Design philosophy</button>
+              <button type="button" class="walk-step-btn" data-wstep-btn="2" role="tab">Result</button>
+            </div>
+            <div class="walk-stage-area" aria-live="off">
+              <!-- Stage 0: Inspiration -->
+              <div class="walk-panel" data-wpanel="0">
+                <h3 class="walk-title">Two goals at once: learn a new language, and actually understand light transport.</h3>
+                <div class="walk-body">
+                  <div class="versus-grid">
+                    <blockquote class="quote-card compact-q" data-wbeat>
+                      <p>“This is a project I did over the weekend to teach myself Rust!”</p>
+                      <footer>Guide: <em>Ray Tracing in One Weekend</em> (written in C++).</footer>
+                    </blockquote>
+                    <blockquote class="quote-card compact-q accent-quote" data-wbeat>
+                      <p>“In all portions of the math, like calculating ray intersections with the sphere or how light should bounce off, I tried to figure out how to code on my own given only the math.”</p>
+                      <footer>— Project README</footer>
+                    </blockquote>
+                  </div>
+                  <div class="feature-strip" data-wbeat>
+                    <div class="fs-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></div>
+                    <div><strong>Why a ray tracer is a great Rust teacher</strong><p>Vectors, rays, spheres, and materials don't hide behind frameworks. Ownership, borrowing, enum dispatch, and operator overloading quirks show up immediately — if the types are wrong, it doesn't compile.</p></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stage 1: Design philosophy -->
+              <div class="walk-panel" data-wpanel="1" hidden>
+                <h3 class="walk-title">A ray equation, three material behaviors, parallel scanlines.</h3>
+                <div class="walk-body">
+                  <div class="ray-hero-diagram" data-wbeat>
+                    <div class="ray-equation"><code class="eq-main">p(t) = origin + t · dir</code><span class="eq-src">src/ray.rs · Ray::at(&amp;self, t: f32) -&gt; Vec3</span></div>
+                    <svg class="ray-svg" viewBox="0 0 640 150" aria-hidden="true">
+                      <circle cx="60" cy="120" r="5" class="ray-origin"/>
+                      <text x="28" y="142" class="ray-label">camera</text>
+                      <circle cx="450" cy="72" r="52" class="ray-sphere"/>
+                      <path class="ray-beam b1" pathLength="1" d="M65 118 L402 84"/>
+                      <path class="ray-beam b2" pathLength="1" d="M402 84 L590 24"/>
+                    </svg>
+                  </div>
+                  <div class="mat-grid">
+                    <div class="mat-card" data-wbeat><span class="mat-dot lambert"></span><strong>Lambertian</strong><p>Diffuse bounce — sends the next ray in a new hemisphere direction for soft matte shading.</p></div>
+                    <div class="mat-card" data-wbeat><span class="mat-dot metal"></span><strong>Metal</strong><p>Mirror reflection with adjustable fuzz — reflects the gold sphere's neighbors onto its surface.</p></div>
+                    <div class="mat-card" data-wbeat><span class="mat-dot glass"></span><strong>Glass (dialectric)</strong><p>Refraction via the <code>dialectric(refraction)</code> constructor — bends rays through the glass sphere.</p></div>
+                  </div>
+                  <div class="perf-strip" data-wbeat>
+                    <div><strong>CPU multithreading with <code>rayon</code></strong><span><code>colors.par_iter_mut().for_each(...)</code> renders scanlines in parallel across cores. No GPU rendering.</span></div>
+                    <div class="perf-chips"><code>opt-level = 3</code><code>lto = "fat"</code><code>codegen-units = 1</code><code>mimalloc</code></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stage 2: Result -->
+              <div class="walk-panel" data-wpanel="2" hidden>
+                <h3 class="walk-title">What 2 days of math and Rust produced.</h3>
+                <div class="walk-body split-result">
+                  <div class="annotated-shot annotated-shot--ray">
+                    <img src="assets/rust-raytrace.webp" alt="Final Rust ray tracing render" width="1000" height="562" loading="eager" decoding="async">
+                    <div class="region-box" style="left:53.25%;top:23.1%;width:14.5%;height:25.8%;border-radius:50%" data-wbeat data-beat-key="r-metal" aria-hidden="true"></div>
+                    <div class="region-box" style="left:78.25%;top:14%;width:13.5%;height:24%;border-radius:50%" data-wbeat data-beat-key="r-glass" aria-hidden="true"></div>
+                    <div class="region-box" style="left:27%;top:51%;width:19%;height:33.8%;border-radius:50%" data-wbeat data-beat-key="r-lamb" aria-hidden="true"></div>
+                  </div>
+                  <div class="annotated-notes">
+                    <div class="note-card" data-wbeat data-beat-key="r-metal"><strong>Specular reflection</strong><p>Nearby spheres reflect on the curved metallic surface — every bounce traced recursively.</p></div>
+                    <div class="note-card" data-wbeat data-beat-key="r-glass"><strong>Refraction through glass</strong><p>Rays bend entering and leaving the sphere according to the refractive index.</p></div>
+                    <div class="note-card" data-wbeat data-beat-key="r-lamb"><strong>Diffuse shading &amp; soft shadow</strong><p>Random scatter directions average into smooth matte falloff across the scene.</p></div>
+                    <div class="result-actions compact" data-wbeat>
+                      <a class="button primary" href="https://github.com/Git-Monke/Rust-Raytracing" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Source &amp; README on GitHub</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GOLD_2 -->
+    <section class="screen" id="screen-gold" data-screen="5" data-theme="gold" data-label="gold_2" data-dest="gold_2" data-hash="gold-2" aria-labelledby="gold-title" inert>
+      <div class="screen-scroll">
+        <div class="screen-pad">
+          <div class="pitch" data-pitch>
+            <div class="pitch-grid">
+              <div class="pitch-copy">
+                <h2 class="pitch-title" id="gold-title">gold_2</h2>
+                <p class="pitch-subhead">A simple account-based cryptocurrency, <span class="accent-text">made from scratch.</span></p>
+                <p class="pitch-lede">Written in Rust without a blockchain framework: accounts keyed by secp256k1 public keys or chosen names, Schnorr signatures, per-byte fees, proof-of-work block headers, and blocks you can push onto and pop back off the ledger.</p>
+                <div class="tag-row left">
+                  <span class="tag">Rust</span><span class="tag">secp256k1</span><span class="tag">sha2</span><span class="tag">axum</span><span class="tag">tokio</span>
+                </div>
+                <div class="pitch-actions">
+                  <button type="button" class="button primary" data-learn-more><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Learn more</button>
+                  <a class="button" href="https://github.com/Git-Monke/gold_2" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+                </div>
+                <p class="learn-hint">Three chapters — Inspiration, Design philosophy, Result.</p>
+              </div>
+              <div class="pitch-visual">
+                <div class="ledger-card" aria-label="Ledger model preview">
+                  <div class="ledger-head"><span><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Ledger state</span><code>push_block / pop_block</code></div>
+                  <div class="ledger-blocks">
+                    <div class="ledger-blk newest">
+                      <div class="lb-top"><strong>Block #3</strong><span class="lb-hash">sha2 · pow</span></div>
+                      <div class="lb-row"><span>Coinbase reward</span><code>200,000,000,000</code></div>
+                      <div class="lb-row"><span>Txn fee / byte</span><code>2,000,000</code></div>
+                    </div>
+                    <div class="ledger-blk">
+                      <div class="lb-top"><strong>Block #2</strong><span class="lb-hash">name_changes</span></div>
+                      <div class="lb-row"><span>Address</span><code>name: "alice"</code></div>
+                    </div>
+                    <div class="ledger-blk oldest">
+                      <div class="lb-top"><strong>Block #1</strong><span class="lb-hash">merkle_root</span></div>
+                      <div class="lb-row"><span>Signatures</span><code>Schnorr · secp256k1</code></div>
+                    </div>
+                  </div>
+                  <div class="ledger-foot">Model from <code>src/lib.rs</code> — names and fees scaled down for legibility.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="walk" data-walk hidden>
+            <div class="walk-top">
+              <div class="walk-crumb"><span class="walk-proj">gold_2</span><span class="walk-sep" aria-hidden="true">/</span><span class="walk-mode-label" data-walk-state>Guided tour</span></div>
+              <div class="walk-controls">
+                <button type="button" class="walk-ctrl" data-walk-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>Back</span></button>
+                <button type="button" class="walk-ctrl" data-walk-toggle><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button>
+                <button type="button" class="walk-ctrl primary-ctrl" data-walk-next><span data-next-text>Next</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+                <button type="button" class="walk-ctrl exit-ctrl" data-walk-exit><span>Pitch</span><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </div>
+            <div class="walk-steps" role="tablist" aria-label="Walkthrough chapters">
+              <button type="button" class="walk-step-btn" data-wstep-btn="0" role="tab">Inspiration</button>
+              <button type="button" class="walk-step-btn" data-wstep-btn="1" role="tab">Design philosophy</button>
+              <button type="button" class="walk-step-btn" data-wstep-btn="2" role="tab">Result</button>
+            </div>
+            <div class="walk-stage-area" aria-live="off">
+              <!-- Stage 0: Inspiration -->
+              <div class="walk-panel" data-wpanel="0">
+                <h3 class="walk-title">What's left when you strip a cryptocurrency down to its irreducible parts?</h3>
+                <div class="walk-body">
+                  <p class="walk-lead-p" data-wbeat>Most crypto libraries hide the consensus rules behind abstractions. Building one from scratch means writing every rule yourself — and testing where it breaks.</p>
+                  <div class="fn-cloud">
+                    <div class="fn-chip" data-wbeat><code>push_block</code><span>Apply state changes</span></div>
+                    <div class="fn-chip" data-wbeat><code>pop_block</code><span>Roll back via UndoBlock</span></div>
+                    <div class="fn-chip" data-wbeat><code>check_txn</code><span>Signatures &amp; min fee</span></div>
+                    <div class="fn-chip" data-wbeat><code>check_name_changes</code><span>Rename rules &amp; fees</span></div>
+                    <div class="fn-chip" data-wbeat><code>merkle_root</code><span>Commit to txn set</span></div>
+                    <div class="fn-chip" data-wbeat><code>meets_difficulty</code><span>Proof-of-work target</span></div>
+                    <div class="fn-chip" data-wbeat><code>calc_coinbase</code><span>Adaptive block reward</span></div>
+                    <div class="fn-chip" data-wbeat><code>validate_block</code><span>Header + body rules</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stage 1: Design philosophy -->
+              <div class="walk-panel" data-wpanel="1" hidden>
+                <h3 class="walk-title">Accounts instead of UTXOs, fees by the byte, and undo logs for every block.</h3>
+                <div class="walk-body">
+                  <div class="two-col-rules">
+                    <div class="rule-card" data-wbeat>
+                      <strong>Accounts &amp; human names</strong>
+                      <p>Balances live in a <code>HashMap</code> of accounts addressed by secp256k1 public key — or a registered name via <code>RenameOp</code>. The name's fee rule decides which key must sign.</p>
+                    </div>
+                    <div class="rule-card" data-wbeat>
+                      <strong>Every block carries an UndoBlock</strong>
+                      <p><code>push_block</code> returns an <code>UndoBlock</code> recording what changed, so <code>pop_block</code> can restore exact prior balances and names instead of recomputing from genesis.</p>
+                    </div>
+                  </div>
+                  <div class="code-window" data-wbeat>
+                    <div class="cw-head"><span class="cw-dots"><i></i><i></i><i></i></span><code>src/lib.rs</code><span class="cw-note">TXN_FEES_PER_BYTE = 2_000_000</span></div>
+                    <pre><code><span class="kw">let</span> size = encode_txn(&amp;txn).len() <span class="kw">as</span> u64;
+<span class="kw">let</span> min_fee = TXN_FEES_PER_BYTE * size;
+<span class="kw">if</span> txn.fee &lt; min_fee {
+    txn_validation_error!(<span class="str">"Txn doesn't pay enough in fees"</span>);
+}</code></pre>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stage 2: Result -->
+              <div class="walk-panel" data-wpanel="2" hidden>
+                <h3 class="walk-title">A tested ledger core — and a clear picture of what's next.</h3>
+                <div class="walk-body">
+                  <div class="result-cards cols-3">
+                    <div class="result-card" data-wbeat><strong>State transition tests</strong><p><code>test_pushblock</code>, <code>test_popblock</code>, and <code>validate_block_test</code> in <code>tests/lib.rs</code> check applying and rolling back blocks.</p></div>
+                    <div class="result-card" data-wbeat><strong>Adversarial rule tests</strong><p><code>invalid_coinbase</code>, <code>invalid_time</code>, and <code>invalid_address</code> verify miners can't mint more than <code>coinbase + fees</code>.</p></div>
+                    <div class="result-card honest-card" data-wbeat><strong>Honest scope</strong><p>The chain logic and test suite live in <code>src/lib.rs</code>. <code>src/main.rs</code> is currently an early <code>axum</code> HTTP scaffold on port 9280 — networking endpoints are the next step.</p></div>
+                  </div>
+                  <div class="result-actions" data-wbeat>
+                    <a class="button primary" href="https://github.com/Git-Monke/gold_2" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Read gold_2 on GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section class="screen" id="screen-contact" data-screen="6" data-theme="personal" data-label="Contact" data-dest="contact" data-hash="contact" aria-labelledby="contact-title" inert>
+      <div class="screen-scroll">
+        <div class="contact-pad">
+          <h2 class="contact-title" id="contact-title">Let's talk.</h2>
+          <p class="contact-lede">Open to software engineering and other technical roles — and always happy to talk about self-hosted software, Rust, Go, or developer tools.</p>
+          <div class="contact-actions">
+            <a class="button primary contact-btn" href="https://github.com/Git-Monke" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span><small>@Git-Monke</small></a>
+            <a class="button primary contact-btn" href="https://www.linkedin.com/in/gitmonke" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg><span>LinkedIn</span><small>in/gitmonke</small></a>
+          </div>
+          <div class="contact-secondary">
+            <button type="button" class="text-link" data-go="0">Back to about me</button>
+            <span aria-hidden="true" class="dot-sep">·</span>
+            <a class="text-link" href="?intro">Replay intro</a>
+          </div>
+          <p class="credits-line">Churn visual world &amp; intro adapted from <a href="https://github.com/Git-Monke/churn" target="_blank" rel="noopener">Git-Monke/churn</a> (MIT) and the <a href="https://github.com/malpern/churn-tvos/tree/main/site" target="_blank" rel="noopener">Churn Home website</a> by malpern (MIT).</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom named next-arrow -->
+  <div class="bottombar">
+    <button type="button" class="nav-arrow-btn next-btn" id="nav-next">
+      <span class="nav-arrow-swap">
+        <span class="nav-arrow-label" data-next-label>go down to Churn</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </span>
+    </button>
+  </div>
+
+  <script src="intro.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>
