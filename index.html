@@ -22,7 +22,7 @@
       root.classList.add(playIntro ? "intro-playing" : "no-intro");
     })();
   </script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=1798735849">
 </head>
 <body data-theme="personal">
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -505,24 +505,10 @@
             </div>
 
             <div class="story-bottom">
-              <div class="story-bar" role="group" aria-label="Story controls">
-                <button type="button" class="story-ctrl story-back-btn" data-story-back aria-label="Previous scene">
-                  <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg><span>Back</span>
-                </button>
-                <button type="button" class="story-ctrl story-pause-btn" data-story-toggle aria-label="Pause automatic playback">
-                  <svg class="icon" aria-hidden="true"><use data-toggle-icon href="#i-pause"/></svg><span data-toggle-label>Pause</span>
-                </button>
-                <button type="button" class="story-ctrl story-next-btn" data-story-next>
-                  <span data-next-label>Next</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
-                </button>
-                <button type="button" class="story-ctrl story-replay-btn" data-story-replay hidden>
-                  <svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg><span>Replay story</span>
-                </button>
+              <div class="story-progress-wrap" role="progressbar" aria-label="Story progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-story-progressbar>
+                <div class="story-progress-track"><div class="story-progress-fill" data-story-fill></div></div>
+                <p class="story-progress-pct" data-story-pct>0%</p>
               </div>
-              <p class="story-status-line">
-                <span class="story-progress" data-story-progress>Scene 1 of 8</span>
-                <span class="story-mode-note" data-story-mode aria-live="polite">Auto-playing — click, scroll, or press a key to take over</span>
-              </p>
             </div>
           </div>
         </div>
@@ -1103,7 +1089,7 @@
     </button>
   </div>
 
-  <script src="intro.js"></script>
-  <script src="app.js"></script>
+  <script src="intro.js?v=1798735849"></script>
+  <script src="app.js?v=1798735849"></script>
 </body>
 </html>

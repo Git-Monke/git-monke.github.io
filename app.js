@@ -580,15 +580,9 @@
     if (wiresSvg.parentElement !== soEl) soEl.appendChild(wiresSvg);
     const finaleStage = storyEl.querySelector("[data-finale-stage]");
     const ytSlot = storyEl.querySelector("[data-yt-embed]");
-    const backBtn = storyEl.querySelector("[data-story-back]");
-    const toggleBtn = storyEl.querySelector("[data-story-toggle]");
-    const toggleLabelEl = storyEl.querySelector("[data-toggle-label]");
-    const toggleIconEl = storyEl.querySelector("[data-toggle-icon]");
-    const nextBtn = storyEl.querySelector("[data-story-next]");
-    const nextLabelEl = storyEl.querySelector("[data-next-label]");
-    const replayBtn = storyEl.querySelector("[data-story-replay]");
-    const progressEl = storyEl.querySelector("[data-story-progress]");
-    const modeNoteEl = storyEl.querySelector("[data-story-mode]");
+    const progressBarEl = storyEl.querySelector("[data-story-progressbar]");
+    const fillEl = storyEl.querySelector("[data-story-fill]");
+    const pctEl = storyEl.querySelector("[data-story-pct]");
 
     const svcEls = {};
     storyEl.querySelectorAll("[data-svc]").forEach((el) => { svcEls[el.dataset.svc] = el; });
@@ -598,7 +592,7 @@
     ALL_KEYS.slice(3).forEach((k) => otherSet.appendChild(svcEls[k]));
 
     const EASE = "cubic-bezier(.2, .8, .2, 1)";
-    const st = { active: false, scene: 0, done: false, token: 0, steps: [], anims: [], timers: [], auto: false, paused: false, autoTick: 0, wheelAcc: 0, wheelReset: 0, wheelCool: 0, touchY: null, suppressClick: false };
+    const st = { active: false, scene: 0, done: false, token: 0, steps: [], anims: [], timers: [], pct: 0, pctAnim: 0, holdTimer: 0 };
 
     function sleepChecked(ms, token) {
       if (ms <= 0) return Promise.resolve(token === st.token && st.active);
@@ -1853,63 +1847,59 @@
       }));
     }
 
-    const NEXT_LABELS = {
-      1: "Next: what I realized",
-      2: "Next: combine them",
-      3: "Next: easier install",
-      4: "Next: VPN security",
-      5: "Next: add a backend",
-      6: "Next: other devices",
-      7: "Next: what I built",
-    };
+    const easeOutCubicBezier = makeEase(0.2, 0.8, 0.2, 1);
 
     function sceneIdleMs() {
+      if (reduce) return 1800;
       const parts = [];
       if (copyEl) parts.push(copyEl.textContent || "");
       const bulbTxt = storyEl.querySelector(".bulb-text");
       if (st.scene === 1 && bulbTxt) parts.push(bulbTxt.textContent || "");
       const words = parts.join(" ").trim().split(/\s+/).filter(Boolean).length;
-      return Math.min(3600, Math.max(2400, 2000 + words * 40));
+      return Math.min(3400, Math.max(2200, 1900 + words * 36));
     }
 
-    function syncStoryControls() {
-      const n = st.scene;
-      const isLast = n === 7;
-      backBtn.disabled = n === 0;
-      progressEl.textContent = `Scene ${n + 1} of 8`;
-      toggleBtn.hidden = isLast;
-      nextBtn.hidden = isLast;
-      replayBtn.hidden = !isLast;
-      const isAuto = st.auto && !st.paused;
-      toggleLabelEl.textContent = isAuto ? "Pause" : "Play";
-      toggleIconEl.setAttribute("href", isAuto ? "#i-pause" : "#i-play");
-      toggleBtn.setAttribute("aria-label", isAuto ? "Pause automatic playback" : "Resume automatic playback");
-      nextLabelEl.textContent = !st.done ? "Skip to result" : (NEXT_LABELS[n + 1] || "Continue");
-      modeNoteEl.textContent = isLast
-        ? "End of story — replay or pick a section"
-        : isAuto
-          ? "Auto-playing — click, scroll, or press a key to take over"
-          : "Manual control — you set the pace";
-      if (st.done && !isLast) {
-        nextBtn.classList.remove("pop-in");
-        void nextBtn.offsetWidth;
-        nextBtn.classList.add("pop-in");
-      }
+    function renderPct(v) {
+      st.pct = v;
+      fillEl.style.width = v.toFixed(2) + "%";
+      const r = Math.round(v);
+      pctEl.textContent = r + "%";
+      progressBarEl.setAttribute("aria-valuenow", String(r));
     }
 
-    async function scheduleAutoNext() {
-      const at = ++st.autoTick;
-      if (!st.auto || st.paused || reduce || st.scene === 7 || !st.done) return;
+    function setProgressTarget(targetPct, instant) {
+      st.pctAnim++;
+      const animId = st.pctAnim;
+      if (reduce || instant) { renderPct(targetPct); return; }
+      const from = st.pct;
+      const dur = 900;
+      const t0 = performance.now();
+      const tick = (now) => {
+        if (animId !== st.pctAnim || !st.active) return;
+        const u = Math.min(1, (now - t0) / dur);
+        renderPct(from + (targetPct - from) * easeOutCubicBezier(u));
+        if (u < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    function scheduleAutoNext() {
+      clearTimeout(st.holdTimer);
+      if (st.scene === 7 || !st.done) return;
       const tok = st.token;
-      const ok = await sleepChecked(sceneIdleMs(), tok);
-      if (!ok || at !== st.autoTick || tok !== st.token || !st.active) return;
-      if (st.auto && !st.paused && st.done && st.scene < 7) playScene(st.scene + 1);
+      const sceneAtSchedule = st.scene;
+      st.holdTimer = setTimeout(() => {
+        st.timers = st.timers.filter((id) => id !== st.holdTimer);
+        if (!st.active || tok !== st.token || st.scene !== sceneAtSchedule || !st.done || st.scene === 7) return;
+        playScene(st.scene + 1);
+      }, sceneIdleMs());
+      st.timers.push(st.holdTimer);
     }
 
     function finishScene(tok) {
       if (tok !== st.token || !st.active) return;
       st.done = true;
-      syncStoryControls();
+      setProgressTarget(((st.scene + 1) / 8) * 100, false);
       scheduleAutoNext();
     }
 
@@ -1939,7 +1929,7 @@
       const tok = ++st.token;
       cancelAsync();
       st.done = false;
-      st.autoTick++;
+      clearTimeout(st.holdTimer);
 
       const prevLineTop = (index === 2 && st.scene === 1) ? svcEls.prowlarr.getBoundingClientRect().top : null;
       const prevCb = (index === 6) ? churnBox.getBoundingClientRect() : null;
@@ -1948,7 +1938,6 @@
       void storyEl.offsetWidth;
       storyEl.classList.remove("instant");
       st.steps = steps;
-      syncStoryControls();
       runSteps(steps, tok);
     }
 
@@ -1980,61 +1969,12 @@
       finishScene(tok);
     }
 
-    function yieldToManual() {
-      st.auto = false;
-      st.paused = false;
-      st.autoTick++;
-    }
-
-    function userAdvance() {
-      if (!st.active || st.scene === 7) return;
-      yieldToManual();
-      advance();
-      syncStoryControls();
-    }
-
-    function userPrev() {
-      if (!st.active) return;
-      yieldToManual();
-      if (st.scene > 0) backOne();
-      syncStoryControls();
-    }
-
-    function toggleAutoPlay() {
-      if (!st.active || st.scene === 7) return;
-      const isAuto = st.auto && !st.paused;
-      if (isAuto) {
-        yieldToManual();
-        st.paused = true;
-      } else {
-        st.paused = false;
-        st.auto = !reduce;
-      }
-      syncStoryControls();
-      if (st.auto && !st.paused && st.done) scheduleAutoNext();
-    }
-
-    function advance() {
-      if (!st.active) return;
-      if (!st.done) { fastForwardScene(); return; }
-      if (st.scene < 7) playScene(st.scene + 1);
-    }
-
-    function backOne() {
-      if (!st.active) return;
-      if (st.scene > 0) playScene(st.scene - 1);
-      else exitStory();
-    }
-
     function openStory() {
       if (st.active) return;
       clearRing(lmBtn);
       st.active = true;
-      st.auto = !reduce;
-      st.paused = false;
-      st.autoTick++;
-      st.wheelAcc = 0;
-      st.wheelCool = 0;
+      clearTimeout(st.holdTimer);
+      renderPct(0);
       pitchEl.hidden = true;
       pitchEl.setAttribute("inert", "");
       storyEl.hidden = false;
@@ -2051,9 +1991,8 @@
     function exitStory() {
       if (!st.active) return;
       st.active = false;
-      st.auto = false;
-      st.autoTick++;
-      clearTimeout(st.wheelReset);
+      clearTimeout(st.holdTimer);
+      st.pctAnim++;
       st.token++;
       cancelAsync();
       stackOuter.style.transform = "";
@@ -2072,85 +2011,15 @@
 
     if (lmBtn) lmBtn.addEventListener("click", openStory);
 
-    storyEl.addEventListener("click", (e) => {
-      if (e.target.closest("a, button, .fin-video-frame, .story-bar")) return;
-      if (st.suppressClick) { st.suppressClick = false; return; }
-      if (st.scene === 7) return;
-      userAdvance();
-    });
-
-    backBtn.addEventListener("click", (e) => { e.stopPropagation(); userPrev(); });
-    nextBtn.addEventListener("click", (e) => { e.stopPropagation(); userAdvance(); });
-    toggleBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleAutoPlay(); });
     storyEl.querySelector("[data-story-exit]").addEventListener("click", (e) => { e.stopPropagation(); exitStory(); });
-    replayBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      st.auto = !reduce;
-      st.paused = false;
-      st.autoTick++;
-      playScene(0);
-    });
 
-    // Wheel / trackpad scroll inside story steps through scenes — never scrolls or exits Churn.
+    // Pure auto-play: scrolling/swiping inside the story is absorbed — never exits or restarts it.
     storyEl.addEventListener("wheel", (e) => {
       if (e.ctrlKey) return;
       e.preventDefault();
       e.stopPropagation();
-      const now = performance.now();
-      st.wheelAcc += e.deltaY;
-      clearTimeout(st.wheelReset);
-      st.wheelReset = setTimeout(() => { st.wheelAcc = 0; }, 240);
-      if (Math.abs(st.wheelAcc) < 60) return;
-      const dir = st.wheelAcc > 0 ? 1 : -1;
-      st.wheelAcc = 0;
-      if (now < st.wheelCool) return;
-      st.wheelCool = now + 1000;
-      if (dir > 0) userAdvance(); else userPrev();
     }, { passive: false });
-
-    // Touch swipe inside story steps scenes without page movement or synthetic double-click.
-    storyEl.addEventListener("touchstart", (e) => {
-      if (e.touches.length !== 1) { st.touchY = null; return; }
-      st.touchY = e.touches[0].clientY;
-    }, { passive: true });
-    storyEl.addEventListener("touchmove", (e) => {
-      if (st.touchY !== null) e.preventDefault();
-    }, { passive: false });
-    storyEl.addEventListener("touchend", (e) => {
-      if (st.touchY === null) return;
-      const dy = st.touchY - e.changedTouches[0].clientY;
-      st.touchY = null;
-      if (Math.abs(dy) < 48) return;
-      st.suppressClick = true;
-      setTimeout(() => { st.suppressClick = false; }, 350);
-      const now = performance.now();
-      if (now < st.wheelCool) return;
-      st.wheelCool = now + 950;
-      if (dy > 0) userAdvance(); else userPrev();
-    }, { passive: true });
-
-    document.addEventListener("keydown", (e) => {
-      if (!st.active || current !== Number(screen.dataset.screen)) return;
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.key === "Escape") return; // global handler exits story
-      const onControl = !!e.target.closest("button, a, input, textarea");
-      if ((e.key === " " || e.key === "Enter") && !onControl) {
-        e.preventDefault();
-        e.stopPropagation();
-        userAdvance();
-      } else if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") {
-        if (e.target.closest('[role="tablist"]')) return;
-        e.preventDefault();
-        userAdvance();
-      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") {
-        if (e.target.closest('[role="tablist"]')) return;
-        e.preventDefault();
-        userPrev();
-      } else if (e.key === "p" || e.key === "P") {
-        e.preventDefault();
-        toggleAutoPlay();
-      }
-    });
+    storyEl.addEventListener("touchmove", (e) => { e.preventDefault(); }, { passive: false });
 
     let resizeRaf = 0;
     addEventListener("resize", () => {
@@ -2167,8 +2036,8 @@
     screen._walkExit = exitStory;
     screen._stopWalk = () => { if (st.active) exitStory(); else { st.token++; cancelAsync(); } };
     screen._walkActive = () => st.active;
-    screen._walkNext = () => { userAdvance(); return st.active; };
-    screen._walkPrev = () => { userPrev(); return st.active; };
+    screen._walkNext = () => st.active;
+    screen._walkPrev = () => st.active;
   }
 
   function stopWalkOnScreen(s) {
